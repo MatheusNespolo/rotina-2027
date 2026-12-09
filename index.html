@@ -242,9 +242,11 @@ nav a[aria-current=page] svg{stroke:var(--ok)}
     <div class="alert"><span><b>Os dados ficam só neste aparelho</b>, no armazenamento do navegador. Nada vai para servidor nenhum, e PC e iPhone não sincronizam entre si.</span><span>O iOS pode apagar dados de sites que ficam semanas sem uso. Deixe o app na Tela de Início e <b>exporte o JSON toda sexta</b> para o app Arquivos ou o iCloud Drive.</span></div>
     <div class="acts"><button class="btn" id="bk-exp" type="button">Exportar JSON</button><button class="btn ghost" id="bk-copy" type="button">Copiar JSON</button></div>
     <label style="margin-top:12px">Importar arquivo (.json)<input type="file" id="bk-file" accept=".json,application/json"></label>
+    <p class="note">Um backup restaura os itens do arquivo. Um arquivo de plano (atualização de projetos e rotina) só acrescenta e atualiza sugestões: mantém o status dos passos, os check-ins e as marcações.</p>
     <label style="margin-top:12px">Ou cole o JSON<textarea id="bk-in"></textarea></label>
     <div class="acts"><button class="btn ghost" id="bk-imp" type="button">Importar e mesclar</button></div>
     <p class="msg" id="bk-msg" role="status"></p>
+    <p class="note">Versão do app: 2</p>
   </details>
 </section>
 </main>
@@ -271,15 +273,14 @@ const CHECKS0={
  pessoal:['O que terminei esta semana?','Escolher as tarefas da próxima semana (2 de projeto, 1 de estudo)','Algo bloqueado? Anotar o que destrava','Exportar o backup (JSON)'],
  trabalho:['Quais passos concluí?','Quantas ocorrências entraram no registro? Quanto tempo perdido?','Qual o próximo passo de cada projeto?','Algo bloqueado? Anotar quem destrava','Exportar o backup (JSON)']};
 const ROTINA0=[
- {id:'t-1',area:'trabalho',nome:'Bloco de trabalho 1',min:90,dias:[2],desc:'um passo de um projeto de trabalho'},
- {id:'t-2',area:'trabalho',nome:'Bloco de trabalho 2',min:90,dias:[4],desc:'outro passo, ou teste do anterior'},
- {id:'t-reg',area:'trabalho',nome:'Registro diário',min:2,dias:[1,2,3,4,5],desc:'ocorrências novas + status no app'},
+ {id:'t-ent',area:'trabalho',nome:'Bloco principal',min:90,dias:[],vezes:1,desc:'um passo do projeto do trimestre'},
+ {id:'t-proj',area:'trabalho',nome:'Bloco secundário',min:90,dias:[],vezes:1,desc:'outro projeto, ou teste do passo anterior'},
+ {id:'t-reg',area:'trabalho',nome:'Registro diário',min:2,dias:[1,2,3,4,5],desc:'ocorrências novas + check-in no app'},
  {id:'t-sex',area:'trabalho',nome:'Revisão de sexta (trabalho)',min:20,dias:[5],desc:'checklist do trabalho'},
- {id:'p-a',area:'pessoal',nome:'Projeto A',min:90,dias:[1],desc:'tarefa da lista do ciclo'},
- {id:'p-b',area:'pessoal',nome:'Projeto B',min:90,dias:[3],desc:'tarefa da lista do ciclo'},
- {id:'p-est',area:'pessoal',nome:'Estudo',min:90,dias:[6],desc:'uma nota ou aula da trilha'},
+ {id:'p-proj',area:'pessoal',nome:'Projeto',min:90,dias:[],vezes:1,desc:'tarefa do ciclo'},
+ {id:'p-est',area:'pessoal',nome:'Estudo',min:90,dias:[],vezes:1,desc:'uma nota ou aula da trilha'},
  {id:'p-sex',area:'pessoal',nome:'Revisão de sexta (pessoal)',min:20,dias:[5],desc:'checklist pessoal'},
- {id:'p-livre',area:'pessoal',nome:'Livre',min:60,dias:[0],desc:'finanças, leitura solta, folga'}];
+ {id:'p-livre',area:'pessoal',nome:'Livre',min:60,dias:[],vezes:1,desc:'finanças, leitura solta, folga'}];
 function exemplo(){
   return [
    {id:'exemplo-trabalho',doc:{nome:'Exemplo: projeto de trabalho',area:'trabalho',estado:'ativo',ciclo:'T1',pronto:'O critério de pronto do projeto',nota:'Projeto de exemplo: edite ou arquive.',ordem:0,passos:[{id:'1.1',c:'1.1',t:'Primeiro passo',status:'andamento'},{id:'1.2',c:'1.2',t:'Segundo passo',status:'pendente'},{id:'1.3',c:'1.3',t:'Medir o resultado',status:'pendente'}]}},
@@ -338,10 +339,16 @@ const daysSince=d=>d?Math.round((parse(today())-parse(d))/864e5):null;
 
 /* ---------- header ---------- */
 let day=today();
-const blocksOn=d=>{const w=parse(d).getDay();return rotina().filter(b=>(b.dias||[]).includes(w))};
+const isFlex=b=>!(b.dias&&b.dias.length);
+const vezes=b=>Math.max(1,Math.round(+b.vezes||1));
+const weekDays=d=>{const m=monday(parse(d));return [0,1,2,3,4,5,6].map(i=>ymd(addDays(m,i)))};
+const doneInWeek=(d,bid)=>weekDays(d).filter(x=>dayState(x,bid).estado==='feito').length;
+const blocksOn=d=>{const w=parse(d).getDay();return rotina().filter(b=>!isFlex(b)&&b.dias.includes(w))};
+/* blocks to show on a day: fixed ones for that weekday + weekly-budget ones still open this week (or touched that day) */
+const blocksFor=d=>{const w=parse(d).getDay();return rotina().filter(b=>isFlex(b)?(doneInWeek(d,b.id)<vezes(b)||!!dayState(d,b.id).estado):b.dias.includes(w))};
 const dayState=(d,bid)=>((S.dias[d]&&S.dias[d].blocos)||{})[bid]||{};
 function renderHeader(){
-  const t=today(),bl=blocksOn(t),done=bl.filter(b=>dayState(t,b.id).estado==='feito').length;
+  const t=today(),bl=blocksFor(t),done=bl.filter(b=>dayState(t,b.id).estado==='feito').length;
   $('dayline').innerHTML=bl.length?`<div class="ln-head"><span><b>Hoje</b> · ${bl.length} bloco${bl.length>1?'s':''}</span><span class="pct">${done}/${bl.length}</span></div>
    <div class="track">${bl.map(b=>{const e=dayState(t,b.id).estado||'';return `<button type="button" class="st ${e}" data-goday="${esc(b.id)}" aria-label="${esc(b.nome)}: ${e||'a fazer'}"><span class="dot"></span><small>${esc(b.nome.replace(/ \((trabalho|pessoal)\)/,''))}</small></button>`}).join('')}</div>`
    :'<div class="ln-head"><span><b>Hoje</b> · nenhum bloco na rotina</span></div>';
@@ -365,14 +372,14 @@ function renderSeed(){
 function renderHoje(){
   const w=parse(day).getDay();
   $('d-lbl').textContent=DIAS[w]+' '+dm(day)+(day===today()?' · hoje':'');
-  const bl=blocksOn(day);
+  const bl=blocksFor(day);
   $('blocks').innerHTML=bl.length?['trabalho','pessoal'].map(ar=>{const g=bl.filter(b=>b.area===ar);if(!g.length)return '';
    return `<div class="grp"><h3>${ar==='trabalho'?'Trabalho':'Pessoal'}</h3><span>${hm(g.reduce((t,b)=>t+(+b.min||0),0))}</span></div>`+g.map(b=>{const st=dayState(day,b.id),p=proj(st.projeto);
-    return `<div class="block"><div class="bh"><b>${esc(b.nome)}</b><span>${esc(hm(+b.min||0))}</span></div>${b.desc?`<span class="note">${esc(b.desc)}</span>`:''}
+    return `<div class="block"><div class="bh"><b>${esc(b.nome)}</b><span>${esc(hm(+b.min||0))}${isFlex(b)?' · '+doneInWeek(day,b.id)+'/'+vezes(b)+' na semana':''}</span></div>${b.desc?`<span class="note">${esc(b.desc)}</span>`:''}
     <div class="two"><select data-bproj="${esc(b.id)}" aria-label="Projeto do bloco">${projOptions(a=>ar==='trabalho'?a==='trabalho':a!=='trabalho',st.projeto,'Projeto…')}</select>
     <select data-bstep="${esc(b.id)}" aria-label="Passo do bloco">${stepOptions(p,st.passo,'Passo…')}</select></div>
     <div class="seg"><button type="button" data-bset="${esc(b.id)}:feito" aria-pressed="${st.estado==='feito'}">Feito</button><button type="button" data-bset="${esc(b.id)}:pulado" aria-pressed="${st.estado==='pulado'}">Pulado</button><button type="button" data-bci="${esc(b.id)}" aria-pressed="false">Check-in</button></div></div>`}).join('')}).join('')
-   :'<p class="note">Nenhum bloco na rotina para este dia. Use "Ajustar rotina" para mudar os dias.</p>';
+   :'<p class="note">Nada pendente para este dia: os blocos da semana já foram feitos. Use "Ajustar rotina" para mudar.</p>';
 }
 async function setBlock(bid,patch){
   const d=clone(S.dias[day]);d.blocos=d.blocos||{};d.blocos[bid]=Object.assign({},d.blocos[bid],patch);
@@ -440,15 +447,15 @@ async function saveProject(){
 /* ---------- sheet: routine editor ---------- */
 function editRotina(){
   draft={rot:clone(rotina())};
-  openSheet(`<h2>Ajustar rotina</h2><p class="note">Nome, minutos e dias de cada bloco. Os blocos aparecem em Hoje nos dias marcados.</p><div id="r-list"></div>
+  openSheet(`<h2>Ajustar rotina</h2><p class="note">Nome, minutos e dias de cada bloco. Sem dia marcado, o bloco é flexível: entra no orçamento da semana (vezes por semana) e aparece em Hoje até ser feito.</p><div id="r-list"></div>
    <div class="acts"><button class="btn ghost sm" type="button" data-radd="trabalho">+ bloco de trabalho</button><button class="btn ghost sm" type="button" data-radd="pessoal">+ bloco pessoal</button></div>
    <div class="acts"><button class="btn" type="button" id="r-save">Salvar rotina</button><button class="btn ghost" type="button" id="e-cancel">Cancelar</button><button class="btn ghost" type="button" id="r-reset">Voltar ao padrão</button></div><p class="msg" id="r-msg"></p>`);
   drawRot();
 }
-function syncRot(){document.querySelectorAll('[data-rn]').forEach(i=>{draft.rot[+i.dataset.rn].nome=i.value});document.querySelectorAll('[data-rm]').forEach(i=>{draft.rot[+i.dataset.rm].min=Math.max(0,+i.value||0)});document.querySelectorAll('[data-rd]').forEach(i=>{draft.rot[+i.dataset.rd].desc=i.value})}
+function syncRot(){document.querySelectorAll('[data-rn]').forEach(i=>{draft.rot[+i.dataset.rn].nome=i.value});document.querySelectorAll('[data-rm]').forEach(i=>{draft.rot[+i.dataset.rm].min=Math.max(0,+i.value||0)});document.querySelectorAll('[data-rd]').forEach(i=>{draft.rot[+i.dataset.rd].desc=i.value});document.querySelectorAll('[data-rv]').forEach(i=>{draft.rot[+i.dataset.rv].vezes=Math.max(1,+i.value||1)})}
 function drawRot(){
   $('r-list').innerHTML=['trabalho','pessoal'].map(ar=>`<div class="grp"><h3>${ar==='trabalho'?'Trabalho':'Pessoal'}</h3></div>`+draft.rot.map((b,i)=>b.area!==ar?'':`<div class="edblk"><div class="ed blk"><input data-rn="${i}" maxlength="40" value="${esc(b.nome)}" aria-label="Nome do bloco"><input data-rm="${i}" type="number" inputmode="numeric" min="0" max="600" value="${+b.min||0}" aria-label="Minutos"><button class="ib" type="button" data-rx="${i}" aria-label="Remover bloco">✕</button>
-   <div class="days">${DIAS.map((d,w)=>`<button type="button" data-rw="${i}|${w}" aria-pressed="${(b.dias||[]).includes(w)}">${d}</button>`).join('')}</div></div><input data-rd="${i}" maxlength="80" value="${esc(b.desc||'')}" placeholder="o quê" aria-label="Descrição" style="margin-top:6px"></div>`).join('')).join('');
+   <div class="days">${DIAS.map((d,w)=>`<button type="button" data-rw="${i}|${w}" aria-pressed="${(b.dias||[]).includes(w)}">${d}</button>`).join('')}${isFlex(b)?`<label style="display:flex;align-items:center;gap:6px;font-weight:400">vezes/semana<input data-rv="${i}" type="number" inputmode="numeric" min="1" max="14" value="${vezes(b)}" style="width:4.5em;min-height:34px;padding:4px 8px"></label>`:''}</div></div><input data-rd="${i}" maxlength="80" value="${esc(b.desc||'')}" placeholder="o quê" aria-label="Descrição" style="margin-top:6px"></div>`).join('')).join('');
 }
 
 /* ---------- check-in ---------- */
@@ -510,6 +517,7 @@ function renderWeek(){
   const blk=ci.filter(x=>x.bloqueio),now=[];ps.forEach(p=>(p.passos||[]).forEach(s=>{if(s.status==='bloqueado'&&!blk.some(x=>x.passo===s.id&&ciProj(x)===p.id))now.push([p,s])}));
   const mins=ci.reduce((t,x)=>t+(+x.minutos||0),0);
   let bt=0,bd=0;for(let i=0;i<7;i++){const d=ymd(addDays(wk,i));blocksOn(d).filter(x=>x.area===sx).forEach(x=>{bt++;if(dayState(d,x.id).estado==='feito')bd++})}
+  rotina().filter(x=>x.area===sx&&isFlex(x)).forEach(x=>{bt+=vezes(x);bd+=Math.min(vezes(x),doneInWeek(a,x.id))});
   const oc=sx==='trabalho'?Object.values(S.ocorr).filter(x=>inW(x.data)):[],lost=oc.reduce((t,x)=>t+(+x.minutos_perdidos||0),0);
   const figs=[[bd+'/'+bt,'blocos feitos'],[hm(mins),'em check-ins'],[done.length,'passos concluídos'],[blk.length+now.length,'bloqueios']];
   if(sx==='trabalho')figs.splice(3,0,[oc.length,'ocorrências · '+hm(lost)+' perdidos']);
@@ -562,7 +570,7 @@ document.addEventListener('click',async e=>{
   if((el=c('data-eop'))){syncSteps();const [i,op]=el.dataset.eop.split('|'),n=+i,a=draft.p.passos;if(op==='x')a.splice(n,1);else{const j=n+ +op;if(j>=0&&j<a.length)[a[n],a[j]]=[a[j],a[n]]}drawSteps();return}
   if((el=c('data-rw'))){syncRot();const [i,w]=el.dataset.rw.split('|').map(Number),b=draft.rot[i];b.dias=b.dias||[];b.dias=b.dias.includes(w)?b.dias.filter(x=>x!==w):b.dias.concat(w).sort();drawRot();return}
   if((el=c('data-rx'))){syncRot();draft.rot.splice(+el.dataset.rx,1);drawRot();return}
-  if((el=c('data-radd'))){syncRot();draft.rot.push({id:newId(),area:el.dataset.radd,nome:'Novo bloco',min:60,dias:[],desc:''});drawRot();return}
+  if((el=c('data-radd'))){syncRot();draft.rot.push({id:newId(),area:el.dataset.radd,nome:'Novo bloco',min:60,dias:[],vezes:1,desc:''});drawRot();return}
   if((el=c('data-del'))){if(!el.classList.contains('arm')){el.classList.add('arm');el.textContent='Confirmar';setTimeout(()=>{el.classList.remove('arm');el.textContent='Apagar'},3000);return}
     const [k,id]=el.dataset.del.split(':');del(k,id).catch(fail);return}
   switch(e.target.id){
@@ -624,11 +632,39 @@ $('oc-copy').addEventListener('click',()=>{const t=csvRows();const o=$('oc-out')
 const backup=()=>JSON.stringify({app:'rotina2027',versao:1,exportado:new Date().toISOString(),...S},null,1);
 $('bk-exp').addEventListener('click',()=>{if(giveFile('rotina2027-backup-'+today()+'.json',backup(),'application/json','bk-msg')){markBackup();renderSeed();renderWeek()}});
 $('bk-copy').addEventListener('click',async()=>{if(await copy(backup(),'bk-msg')){markBackup();renderSeed();renderWeek()}});
+const okId=id=>/^[\w.\-:@+~]+$/.test(id);
+const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+/* "sugestao" files (a plan update): new projects are added; an existing project or config doc is
+   updated only when the file carries a higher "rev"; step status, dates and steps that exist only
+   on this device are kept; check-ins, days, weeks and occurrences on this device are never replaced. */
+function applySuggestion(j){
+  let novos=0,atual=0,cfg=0;
+  for(const [id,o] of Object.entries(j.projetos||{})){if(!okId(id)||!isObj(o))continue;
+    const cur=S.projetos[id];
+    if(!cur){S.projetos[id]=o;novos++;continue}
+    if((+o.rev||0)<=(+cur.rev||0))continue;
+    const old=cur.passos||[],nw=o.passos||[];
+    const m=Object.assign({},cur,o);
+    m.passos=nw.map(s=>{const d=old.find(x=>x.id===s.id);if(!d)return s;const r=Object.assign({},s,{status:d.status||'pendente'});if(d.doneAt)r.doneAt=d.doneAt;else delete r.doneAt;return r})
+      .concat(old.filter(d=>!nw.some(s=>s.id===d.id)));
+    S.projetos[id]=m;atual++}
+  for(const [id,o] of Object.entries(j.config||{})){if(!okId(id)||!isObj(o))continue;
+    const cur=S.config[id];if(cur&&(+o.rev||0)<=(+cur.rev||0))continue;
+    S.config[id]=Object.assign({},cur||{},o);cfg++}
+  for(const k of ['checkins','ocorr','semanas','dias'])for(const [id,o] of Object.entries(j[k]||{}))if(okId(id)&&isObj(o)&&!S[k][id])S[k][id]=o;
+  return {novos,atual,cfg};
+}
 async function importJSON(text,msgId){
   let j;try{j=JSON.parse(text)}catch(e){flash(msgId,'JSON inválido.',true);return}
+  if(j&&j.app==='rotina2027-sugestao'){
+    const r=applySuggestion(j);
+    if(!mirror()){flash(msgId,'Não coube no armazenamento do aparelho.',true);return}
+    render();flash(msgId,`Plano aplicado: ${r.novos} projeto${r.novos===1?'':'s'} novo${r.novos===1?'':'s'}, ${r.atual} atualizado${r.atual===1?'':'s'} (status mantidos)${r.cfg?', rotina e checklists atualizados':''}.`);
+    return r.novos+r.atual+r.cfg||1;
+  }
   if(!j||(j.app!=='rotina2027'&&j.app!=='entregas2027')){flash(msgId,'Não é um arquivo deste app.',true);return}
   let n=0;
-  for(const k of KINDS)for(const [id,o] of Object.entries(j[k]||{}))if(o&&typeof o==='object'&&!Array.isArray(o)&&/^[\w.\-:@+~]+$/.test(id)){S[k][id]=o;n++}
+  for(const k of KINDS)for(const [id,o] of Object.entries(j[k]||{}))if(isObj(o)&&okId(id)){S[k][id]=o;n++}
   if(!mirror()){flash(msgId,'Não coube no armazenamento do aparelho.',true);return}
   render();flash(msgId,n+' itens importados.');return n;
 }
@@ -644,7 +680,7 @@ $('d-next').addEventListener('click',()=>{day=ymd(addDays(parse(day),1));renderH
 $('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 $('ci-data').value=today();$('oc-data').value=today();
 route();render();start();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
 </script>
 </body>

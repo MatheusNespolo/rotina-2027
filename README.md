@@ -34,9 +34,23 @@ O iOS pode apagar dados de sites pouco usados, e PC e iPhone não sincronizam en
 - Toda sexta: **Sexta → Backup de tudo → Exportar JSON** e salve no app Arquivos / iCloud Drive. O app avisa em **Hoje** quando passar de 7 dias sem backup.
 - Para restaurar ou levar para outro aparelho: **Importar arquivo** com o JSON exportado (mescla com o que já existe).
 
+## 5. Atualizar o plano sem perder o que já foi feito
+
+Quando o plano muda (rotina, checklists, projetos novos), o `seed-pessoal.json` vira um **arquivo de plano** (`"app": "rotina2027-sugestao"`). Importado pelo mesmo botão, ele:
+
+- acrescenta os projetos que ainda não existem no aparelho;
+- atualiza só os projetos e configurações marcados com `rev` maior que o do aparelho, **mantendo o status e as datas dos passos** e os passos criados no próprio aparelho;
+- nunca mexe em check-ins, ocorrências, blocos marcados e checklists das semanas.
+
+Pode importar de novo sem duplicar nada. Faça um backup antes, por garantia.
+
+## Blocos da semana
+
+Na rotina, um bloco **sem dia marcado** é um orçamento da semana: aparece em **Hoje** até ser feito as vezes previstas (ex.: 1 vez por semana) e conta na revisão de sexta. Blocos **com dia** (registro diário, revisão de sexta) aparecem só nesses dias.
+
 ## Atualizar o app
 
-Edite os arquivos, mude `VERSAO` em `sw.js` (ex.: `rotina2027-v2`) e faça commit + push pelo GitHub Desktop. O iPhone pega a versão nova na próxima abertura com internet.
+Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v3`) e faça commit + push pelo GitHub Desktop. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Sexta → Backup de tudo → "Versão do app"**.
 
 ## Arquivos
 
