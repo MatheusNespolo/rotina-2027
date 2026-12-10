@@ -50,7 +50,7 @@ Na rotina, um bloco **sem dia marcado** é um orçamento da semana: aparece em *
 
 ## Atualizar o app
 
-Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v4`) e o número em "Versão do app" no `index.html`, e faça commit + push pelo GitHub Desktop. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Sexta → Backup de tudo → "Versão do app"**.
+Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v5`) e o número em "Versão do app" no `index.html`, e faça commit + push pelo GitHub Desktop. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Sexta → Backup de tudo → "Versão do app"**.
 
 ## Arquivos
 

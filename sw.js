@@ -1,5 +1,5 @@
 // Cache offline do app. Mude VERSAO a cada publicação para o iPhone baixar a versão nova.
-const VERSAO = 'rotina2027-v3';
+const VERSAO = 'rotina2027-v4';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 
 self.addEventListener('install', e => {

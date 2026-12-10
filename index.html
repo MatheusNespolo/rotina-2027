@@ -248,7 +248,7 @@ nav a[aria-current=page] svg{stroke:var(--ok)}
     <label style="margin-top:12px">Ou cole o JSON<textarea id="bk-in"></textarea></label>
     <div class="acts"><button class="btn ghost" id="bk-imp" type="button">Importar e mesclar</button></div>
     <p class="msg" id="bk-msg" role="status"></p>
-    <p class="note">Versão do app: 3</p>
+    <p class="note">Versão do app: 4</p>
   </details>
 </section>
 </main>
@@ -690,9 +690,23 @@ $('d-prev').addEventListener('click',()=>{day=ymd(addDays(parse(day),-1));render
 $('d-next').addEventListener('click',()=>{day=ymd(addDays(parse(day),1));renderHoje()});
 
 /* ---------- start ---------- */
-$('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-$('ci-data').value=today();$('oc-data').value=today();
+const showToday=()=>{$('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+let hoje=today();
+showToday();
+$('ci-data').value=hoje;$('oc-data').value=hoje;
 route();render();start();
+/* O iOS retoma o app sem recarregar: ao virar o dia, avança o que ainda estava na data antiga. */
+function viraDia(){
+  const t=today();if(t===hoje)return;
+  const ant=hoje;hoje=t;showToday();
+  if(day===ant)day=t;
+  for(const i of ['ci-data','oc-data'])if($(i).value===ant)$(i).value=t;
+  if(ymd(wk)===ymd(monday(parse(ant))))wk=monday(parse(t));
+  renderHeader();renderSeed();renderHoje();renderWeek();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)viraDia()});
+window.addEventListener('pageshow',viraDia);window.addEventListener('focus',viraDia);
+setInterval(viraDia,60000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
 </script>
