@@ -12,12 +12,22 @@ self.addEventListener('activate', e => {
 });
 
 // Rede primeiro para a página (pega versão nova quando há internet), cache para o resto.
+// Se a rede passar de ESPERA ms, abre a cópia salva; a resposta tardia ainda atualiza o cache.
+const ESPERA = 3000;
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const c = r.clone(); caches.open(VERSAO).then(ca => ca.put('./index.html', c)); return r; })
-      .catch(() => caches.match('./index.html')));
+    const salva = () => caches.match('./index.html');
+    const rede = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(async r => {
+      if (r.ok) { const c = r.clone(); await caches.open(VERSAO).then(ca => ca.put('./index.html', c)).catch(() => {}); }
+      return r;
+    });
+    e.waitUntil(rede.catch(() => {}));
+    e.respondWith(Promise.race([
+      rede.catch(async err => { const hit = await salva(); if (hit) return hit; throw err; }),
+      new Promise(ok => setTimeout(ok, ESPERA)).then(async () => (await salva()) || rede)
+    ]));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
