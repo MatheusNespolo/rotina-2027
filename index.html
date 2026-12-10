@@ -22,6 +22,8 @@
    LAYOUT phone first: band, then the active tab, tab bar fixed at the bottom; one centred column on a laptop */
 :root{color-scheme:light dark;--hd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;--tx:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#0e1a17,#e6efe9);--mute:light-dark(#5b6b66,#93a59f);--line:light-dark(#dfe7e3,#22332d);--panel:light-dark(#f4f8f6,#12201b);--band:#00463c;--lime:#e6f5c8;--ok:#00a862;--bad:#ff6f59;--rail:#3d7067;--warn:light-dark(#fff3d6,#3a2f14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* iOS anterior ao 17.5 não tem light-dark(): usa o tema claro */
+@supports not (color:light-dark(#000,#fff)){:root{color-scheme:light;--bg:#ffffff;--ink:#0e1a17;--mute:#5b6b66;--line:#dfe7e3;--panel:#f4f8f6;--warn:#fff3d6}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--tx);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -64,7 +66,7 @@ h2{font-size:26px;margin-bottom:4px}
 .meta{display:block;color:var(--mute);font-size:13px}
 select,input,textarea{font:16px var(--tx);color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:90px}
-.row select{width:auto;max-width:9.5em;padding:8px 6px;font-size:15px}
+.row select{width:auto;max-width:9.5em;padding:8px 6px}
 select.s-feito{border-color:var(--ok);color:var(--ok)}
 select.s-bloqueado{border-color:var(--bad);color:var(--bad)}
 select.s-andamento{border-color:#7fae3b}
@@ -246,7 +248,7 @@ nav a[aria-current=page] svg{stroke:var(--ok)}
     <label style="margin-top:12px">Ou cole o JSON<textarea id="bk-in"></textarea></label>
     <div class="acts"><button class="btn ghost" id="bk-imp" type="button">Importar e mesclar</button></div>
     <p class="msg" id="bk-msg" role="status"></p>
-    <p class="note">Versão do app: 2</p>
+    <p class="note">Versão do app: 3</p>
   </details>
 </section>
 </main>
@@ -622,15 +624,26 @@ $('f-oc').addEventListener('submit',async e=>{
   catch(err){flash('oc-msg','Não salvou ('+(err.code||'erro')+').',true)}
   $('oc-save').disabled=false;
 });
-function giveFile(name,text,type,msgId){
-  try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);flash(msgId,'Arquivo '+name+' gerado.');return true}
+/* No celular abre o menu Compartilhar ("Salvar em Arquivos"): o link de download falha no app instalado do iOS.
+   Devolve true só quando a entrega foi concluída (compartilhado, ou baixado e confirmado no celular). */
+const celular=()=>navigator.maxTouchPoints>1&&matchMedia('(pointer:coarse)').matches;
+async function giveFile(name,text,type,msgId){
+  if(celular()&&navigator.canShare)try{
+    const f=new File([text],name,{type});
+    if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});flash(msgId,'Arquivo '+name+' exportado.');return true}
+  }catch(e){if(e.name==='AbortError'){flash(msgId,'Exportação cancelada.',true);return false}}
+  if(!download(name,text,type,msgId))return false;
+  return !celular()||confirm('O arquivo foi salvo?');
+}
+function download(name,text,type,msgId){
+  try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);flash(msgId,'Arquivo '+name+' gerado.');return true}
   catch(e){flash(msgId,'Não deu para baixar; use Copiar.',true);return false}
 }
 async function copy(text,msgId){try{await navigator.clipboard.writeText(text);flash(msgId,'Copiado.');return true}catch(e){flash(msgId,'Não deu para copiar; selecione o texto.',true);return false}}
 $('oc-csv').addEventListener('click',()=>giveFile('ocorrencias.csv',csvRows(),'text/csv','oc-cmsg'));
 $('oc-copy').addEventListener('click',()=>{const t=csvRows();const o=$('oc-out');o.hidden=false;o.value=t;copy(t,'oc-cmsg')});
 const backup=()=>JSON.stringify({app:'rotina2027',versao:1,exportado:new Date().toISOString(),...S},null,1);
-$('bk-exp').addEventListener('click',()=>{if(giveFile('rotina2027-backup-'+today()+'.json',backup(),'application/json','bk-msg')){markBackup();renderSeed();renderWeek()}});
+$('bk-exp').addEventListener('click',async()=>{if(await giveFile('rotina2027-backup-'+today()+'.json',backup(),'application/json','bk-msg')){markBackup();renderSeed();renderWeek()}});
 $('bk-copy').addEventListener('click',async()=>{if(await copy(backup(),'bk-msg')){markBackup();renderSeed();renderWeek()}});
 const okId=id=>/^[\w.\-:@+~]+$/.test(id);
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);

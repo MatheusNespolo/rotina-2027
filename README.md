@@ -31,7 +31,7 @@ O app abre vazio; sem o seed, use **Carregar exemplo** e edite.
 
 O iOS pode apagar dados de sites pouco usados, e PC e iPhone não sincronizam entre si.
 
-- Toda sexta: **Sexta → Backup de tudo → Exportar JSON** e salve no app Arquivos / iCloud Drive. O app avisa em **Hoje** quando passar de 7 dias sem backup.
+- Toda sexta: **Sexta → Backup de tudo → Exportar JSON**; no iPhone abre o menu Compartilhar, escolha **Salvar em Arquivos** (iCloud Drive). Se cancelar, o backup não conta. O app avisa em **Hoje** quando passar de 7 dias sem backup.
 - Para restaurar ou levar para outro aparelho: **Importar arquivo** com o JSON exportado (mescla com o que já existe).
 
 ## 5. Atualizar o plano sem perder o que já foi feito
@@ -50,7 +50,7 @@ Na rotina, um bloco **sem dia marcado** é um orçamento da semana: aparece em *
 
 ## Atualizar o app
 
-Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v3`) e faça commit + push pelo GitHub Desktop. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Sexta → Backup de tudo → "Versão do app"**.
+Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v4`) e o número em "Versão do app" no `index.html`, e faça commit + push pelo GitHub Desktop. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Sexta → Backup de tudo → "Versão do app"**.
 
 ## Arquivos
 
