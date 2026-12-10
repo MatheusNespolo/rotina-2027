@@ -53,7 +53,19 @@ Pode importar de novo sem duplicar nada. Faça um backup antes, por garantia.
 
 ## Atualizar o app
 
-Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v6`) e o número em "Versão do app" no `index.html`, e faça commit + push pelo GitHub Desktop. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Semana → Importar e restaurar → "Versão do app"**.
+Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v6`) e o número em "Versão do app" no `index.html`, e, numa branch, faça commit + push pelo GitHub Desktop; abra o PR e mescle com o CI verde. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Semana → Importar e restaurar → "Versão do app"**.
+
+## Verificação automática (CI)
+
+Cada pull request roda [`ci.yml`](.github/workflows/ci.yml), que executa `node .github/verificar.mjs` e confere:
+
+- a sintaxe do JavaScript em `index.html` e `sw.js`;
+- se o manifest é válido e se os ícones e os arquivos do cache offline existem;
+- se `VERSAO` (em `sw.js`) e "Versão do app" (em `index.html`) têm o mesmo número;
+- se a versão subiu quando o app mudou (senão o iPhone não baixa a atualização);
+- se o `seed-pessoal.json` ficou fora do git.
+
+A `main` só recebe mudança por PR com o CI verde, então o push direto pelo GitHub Desktop não funciona: crie uma branch e abra um PR.
 
 ## Arquivos
 
