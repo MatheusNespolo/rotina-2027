@@ -31,28 +31,21 @@ h1,h2,h3{font-family:var(--hd);letter-spacing:-.02em;line-height:1.05;margin:0}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{background:var(--band);color:#fff;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:18px}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-header h1{font-size:30px}
+header h1{font-size:26px}
 .chip{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
 .chip.warn{background:var(--bad);color:#1a0703}
 .today{color:#cfe3dc;font-size:14px;margin-top:4px}
-.dayline{margin-top:14px}
-.ln-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:#cfe3dc}
-.ln-head b{color:#fff;font:600 16px var(--hd)}
-.ln-head .pct{font:700 22px var(--hd);color:var(--lime);white-space:nowrap}
-.track{position:relative;display:flex;justify-content:space-between;margin-top:8px;padding:0 2px;gap:4px}
-.track::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:4px;background:var(--rail);border-radius:2px}
-.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#cfe3dc;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;max-width:72px}
-.st small{font-size:12px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dot{width:26px;height:26px;border-radius:50%;border:4px solid var(--rail);background:var(--band);flex:none}
-.st.andamento .dot{background:var(--lime);border-color:var(--lime)}
-.st.feito .dot{background:var(--ok);border-color:var(--ok)}
-.st.bloqueado .dot,.st.pulado .dot{background:var(--bad);border-color:var(--bad)}
-.st.opt .dot{border-style:dashed}
-.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
-.meter{font-size:12px;color:#cfe3dc}
-.meter b{display:block;color:#fff;font:700 20px var(--hd)}
-.bar{height:5px;background:var(--rail);border-radius:3px;margin-top:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--lime)}
+.wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;max-width:420px}
+.wd button{font:600 14px var(--tx);min-height:44px;border-radius:99px;border:2px solid var(--rail);background:none;color:#fff;cursor:pointer;padding:0}
+.wd button.on{background:var(--lime);border-color:var(--lime);color:#1d3a10}
+.wd button[aria-current]{outline:2px solid #fff;outline-offset:2px}
+.wd button:disabled{opacity:.45;cursor:default}
+.card{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:10px}
+.lnk{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.card p{margin:0;font-size:17px;line-height:1.35}
+.card .seg button{font-weight:600}
+.chip[hidden]{display:none}
+.wide{width:100%}
 main{padding-top:18px;padding-bottom:24px}
 section[hidden]{display:none}
 h2{font-size:26px;margin-bottom:4px}
@@ -109,10 +102,6 @@ label{display:grid;gap:6px;font-size:14px;font-weight:500}
 .pbody{padding-top:8px}
 .pdone{color:var(--mute);font-size:14px;margin:6px 0}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.block{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:10px}
-.bh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.bh b{font-size:16px}
-.bh span{color:var(--mute);font-size:14px;white-space:nowrap}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -144,44 +133,43 @@ details.more summary{cursor:pointer;font-weight:600;min-height:32px}
 .days button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
 .edblk{border-top:1px solid var(--line);padding:10px 0}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-left:4px;padding-right:4px}
+nav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-left:4px;padding-right:4px}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:500;gap:3px}
 nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 nav a[aria-current=page]{color:var(--ink)}
 nav a[aria-current=page] svg{stroke:var(--ok)}
-@media(min-width:700px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}header h1{font-size:38px}nav a{font-size:13px}}
+@media(min-width:700px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}header h1{font-size:32px}nav a{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.bar i,.pbar i{transition:width .5s ease}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="top"><h1>Rotina 2027</h1><span class="chip" id="sync">Carregando…</span></div>
-  <div class="today" id="today"></div>
-  <div class="dayline" id="dayline"></div>
-  <div class="meters" id="meters"></div>
+  <div class="top"><div class="today" id="today"></div><span class="chip" id="sync" hidden></span></div>
+  <h1 id="titulo">O que andou hoje?</h1>
+  <div class="wd" id="dots"></div>
 </div></header>
 
 <main class="wrap">
 <section id="v-hoje">
-  <div class="week"><button class="btn ghost" id="d-prev" type="button" aria-label="Dia anterior">‹</button><b id="d-lbl"></b><button class="btn ghost" id="d-next" type="button" aria-label="Próximo dia">›</button></div>
   <div id="seed"></div>
-  <div id="blocks"></div>
-  <div class="acts"><button class="btn ghost sm" type="button" id="rot-edit">Ajustar rotina</button></div>
+  <div id="cards"></div>
+  <div id="feitos"></div>
+  <div class="acts"><a class="btn ghost wide lnk" href="#ocorrencias">Perdi tempo no suporte</a></div>
 </section>
 
 <section id="v-projetos" hidden>
   <h2>Projetos</h2>
-  <p class="sub">Toque num projeto para ver os passos. Status muda na hora; nome, área, passos e ordem em Editar.</p>
+  <p class="sub">Toque num projeto para ver os passos.</p>
   <div id="p-alert"></div>
-  <div class="chips" id="p-area"></div>
-  <div class="chips" id="p-est"></div>
   <div id="plist"></div>
   <div class="acts"><button class="btn" type="button" id="p-new">Novo projeto</button></div>
+  <details class="more"><summary>Mostrar outros projetos</summary><div class="chips" id="p-est" style="margin-top:8px"></div></details>
 </section>
 
 <section id="v-checkin" hidden>
-  <h2>Check-in</h2>
-  <p class="sub">30 segundos: o que andou, quanto tempo, o que travou.</p>
+  <p><a class="btn ghost sm lnk" style="display:inline-flex" href="#semana">‹ Semana</a></p>
+  <h2>Registro detalhado</h2>
+  <p class="sub">Só se quiser guardar minutos ou bloqueio. O dia a dia é na tela Hoje.</p>
   <form id="f-ci">
     <div class="two">
       <label>Data<input type="date" id="ci-data" required></label>
@@ -197,28 +185,29 @@ nav a[aria-current=page] svg{stroke:var(--ok)}
     <button class="btn" id="ci-save" disabled>Salvar check-in</button>
     <p class="msg" id="ci-msg" role="status"></p>
   </form>
-  <div class="grp"><h3>Últimos check-ins</h3><span id="ci-tot"></span></div>
+  <div class="grp"><h3>Últimos registros</h3><span id="ci-tot"></span></div>
   <ul class="log" id="ci-log"></ul>
 </section>
 
 <section id="v-ocorr" hidden>
-  <h2>Ocorrências</h2>
-  <p class="sub">Linha de base do trabalho: cada vez que uma versão errada ou um ambiente difícil de reproduzir fez perder tempo. Exporta em CSV.</p>
+  <p><a class="btn ghost sm lnk" style="display:inline-flex" href="#hoje">‹ Hoje</a></p>
+  <h2>Perdi tempo no suporte</h2>
+  <p class="sub">Uma versão errada ou um ambiente difícil de reproduzir.</p>
   <form id="f-oc">
     <div class="seg" id="oc-tipo"><button type="button" data-t="versao" aria-pressed="true">Versão</button><button type="button" data-t="ambiente" aria-pressed="false">Ambiente</button></div>
     <div class="two">
-      <label>Data<input type="date" id="oc-data" required></label>
-      <label>Minutos perdidos<input type="number" id="oc-min" inputmode="numeric" min="0" max="10000" step="5" required></label>
-    </div>
-    <div class="two">
-      <label>Cliente anônimo<input id="oc-cli" list="oc-clis" maxlength="5" autocapitalize="characters" placeholder="C01" required></label>
-      <label>Versão / tag<input id="oc-tag" maxlength="40" placeholder="opcional"></label>
+      <label>Minutos perdidos<input type="number" id="oc-min" inputmode="numeric" min="0" max="10000" required></label>
+      <label>Cliente<input id="oc-cli" list="oc-clis" maxlength="5" autocapitalize="characters" placeholder="C01" required></label>
     </div>
     <datalist id="oc-clis"></datalist>
-    <label>Descrição curta<input id="oc-desc" maxlength="120" required placeholder="o que aconteceu, sem nome de cliente"></label>
-    <label>Causa (opcional)<input id="oc-causa" maxlength="120" placeholder="ex.: cópia local diferente da que estava em campo"></label>
+    <label>O que houve<input id="oc-desc" maxlength="120" required placeholder="sem nome de cliente"></label>
+    <details><summary class="note">Mais detalhes (opcional)</summary><div style="display:grid;gap:14px;margin-top:10px">
+      <label>Data<input type="date" id="oc-data" required></label>
+      <label>Causa<input id="oc-causa" maxlength="120"></label>
+      <label>Versão / tag<input id="oc-tag" maxlength="40"></label>
+    </div></details>
     <p class="note">Só o código anônimo (C01, C02…). Nada de nome, projeto ou dado de cliente.</p>
-    <button class="btn" id="oc-save" disabled>Registrar ocorrência</button>
+    <button class="btn" id="oc-save" disabled>Registrar</button>
     <p class="msg" id="oc-msg" role="status"></p>
   </form>
   <div class="grp"><h3>Totais por mês e tipo</h3><span id="oc-n"></span></div>
@@ -231,24 +220,37 @@ nav a[aria-current=page] svg{stroke:var(--ok)}
 </section>
 
 <section id="v-sexta" hidden>
-  <h2>Revisão de sexta</h2>
-  <div class="seg" id="sx-tab" style="margin-bottom:14px"><button type="button" data-a="pessoal" aria-pressed="true">Pessoal</button><button type="button" data-a="trabalho" aria-pressed="false">Trabalho</button></div>
+  <h2>Semana</h2>
   <div class="week"><button class="btn ghost" id="wk-prev" type="button" aria-label="Semana anterior">‹</button><b id="wk-lbl"></b><button class="btn ghost" id="wk-next" type="button" aria-label="Próxima semana">›</button></div>
+  <div class="fig"><b id="sem-dias"></b><span id="sem-txt"></span></div>
+  <div class="panel" style="margin-top:14px">
+    <label>O que terminei?<input id="sem-fiz" data-resp="fiz" maxlength="300"></label>
+    <label>O que me travou?<input id="sem-trava" data-resp="trava" maxlength="300"></label>
+    <label>Qual o foco da próxima semana?<input id="sem-foco" data-resp="foco" maxlength="300"></label>
+    <div id="sem-done"></div>
+  </div>
+  <div class="acts"><button class="btn wide" id="bk-exp" type="button">Fazer backup</button></div>
+  <p class="msg" id="bk-msg" role="status"></p>
+  <p class="note" id="bk-last"></p>
+  <details class="more"><summary>Revisão completa</summary>
+  <div class="seg" id="sx-tab" style="margin:10px 0 14px"><button type="button" data-a="pessoal" aria-pressed="true">Pessoal</button><button type="button" data-a="trabalho" aria-pressed="false">Trabalho</button></div>
   <div class="figs" id="wk-figs"></div>
-  <div class="box"><h3>Checklist</h3><div id="wk-chk"></div><p class="note" id="bk-last" style="margin-top:8px"></p></div>
+  <div class="box"><h3>Checklist</h3><div id="wk-chk"></div></div>
   <div class="box"><h3>Projetos ativos</h3><div id="wk-proj"></div></div>
   <div class="box"><h3>Passos concluídos</h3><ul id="wk-done"></ul></div>
   <div class="box"><h3>Bloqueios e quem destrava</h3><ul id="wk-blk"></ul></div>
   <div class="box" id="wk-oc-box"><h3>Ocorrências da semana</h3><ul id="wk-oc"></ul></div>
-  <details class="more" id="bk"><summary>Backup de tudo (JSON)</summary>
-    <div class="alert"><span><b>Os dados ficam só neste aparelho</b>, no armazenamento do navegador. Nada vai para servidor nenhum, e PC e iPhone não sincronizam entre si.</span><span>O iOS pode apagar dados de sites que ficam semanas sem uso. Deixe o app na Tela de Início e <b>exporte o JSON toda sexta</b> para o app Arquivos ou o iCloud Drive.</span></div>
-    <div class="acts"><button class="btn" id="bk-exp" type="button">Exportar JSON</button><button class="btn ghost" id="bk-copy" type="button">Copiar JSON</button></div>
+  </details>
+  <details class="more"><summary>Histórico e registro detalhado</summary><div class="acts"><a class="btn ghost sm lnk" href="#checkin">Registros</a><a class="btn ghost sm lnk" href="#ocorrencias">Tempo perdido e CSV</a></div></details>
+  <details class="more" id="bk"><summary>Importar e restaurar</summary>
+    <div class="alert"><span><b>Os dados ficam só neste aparelho</b>, no armazenamento do navegador. Nada vai para servidor nenhum, e PC e iPhone não sincronizam entre si.</span><span>O iOS pode apagar dados de sites que ficam semanas sem uso. Deixe o app na Tela de Início e <b>faça o backup toda sexta</b> para o app Arquivos ou o iCloud Drive.</span></div>
+    <div class="acts"><button class="btn ghost" id="bk-copy" type="button">Copiar JSON</button></div>
     <label style="margin-top:12px">Importar arquivo (.json)<input type="file" id="bk-file" accept=".json,application/json"></label>
     <p class="note">Um backup restaura os itens do arquivo. Um arquivo de plano (atualização de projetos e rotina) só acrescenta e atualiza sugestões: mantém o status dos passos, os check-ins e as marcações.</p>
     <label style="margin-top:12px">Ou cole o JSON<textarea id="bk-in"></textarea></label>
     <div class="acts"><button class="btn ghost" id="bk-imp" type="button">Importar e mesclar</button></div>
-    <p class="msg" id="bk-msg" role="status"></p>
-    <p class="note">Versão do app: 4</p>
+    <p class="msg" id="imp-msg" role="status"></p>
+    <p class="note">Versão do app: 5</p>
   </details>
 </section>
 </main>
@@ -258,9 +260,7 @@ nav a[aria-current=page] svg{stroke:var(--ok)}
 <nav aria-label="Telas"><div class="wrap">
   <a href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h2M14.5 12h2"/></svg>Hoje</a>
   <a href="#projetos" data-v="projetos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>Projetos</a>
-  <a href="#checkin" data-v="checkin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>Check-in</a>
-  <a href="#ocorrencias" data-v="ocorr"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 16.5v.5"/></svg>Ocorrências</a>
-  <a href="#sexta" data-v="sexta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Sexta</a>
+  <a href="#semana" data-v="sexta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</a>
 </div></nav>
 
 <script>
@@ -274,15 +274,6 @@ const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
 const CHECKS0={
  pessoal:['O que terminei esta semana?','Escolher as tarefas da próxima semana (2 de projeto, 1 de estudo)','Algo bloqueado? Anotar o que destrava','Exportar o backup (JSON)'],
  trabalho:['Quais passos concluí?','Quantas ocorrências entraram no registro? Quanto tempo perdido?','Qual o próximo passo de cada projeto?','Algo bloqueado? Anotar quem destrava','Exportar o backup (JSON)']};
-const ROTINA0=[
- {id:'t-ent',area:'trabalho',nome:'Bloco principal',min:90,dias:[],vezes:1,desc:'um passo do projeto do trimestre'},
- {id:'t-proj',area:'trabalho',nome:'Bloco secundário',min:90,dias:[],vezes:1,desc:'outro projeto, ou teste do passo anterior'},
- {id:'t-reg',area:'trabalho',nome:'Registro diário',min:2,dias:[1,2,3,4,5],desc:'ocorrências novas + check-in no app'},
- {id:'t-sex',area:'trabalho',nome:'Revisão de sexta (trabalho)',min:20,dias:[5],desc:'checklist do trabalho'},
- {id:'p-proj',area:'pessoal',nome:'Projeto',min:90,dias:[],vezes:1,desc:'tarefa do ciclo'},
- {id:'p-est',area:'pessoal',nome:'Estudo',min:90,dias:[],vezes:1,desc:'uma nota ou aula da trilha'},
- {id:'p-sex',area:'pessoal',nome:'Revisão de sexta (pessoal)',min:20,dias:[5],desc:'checklist pessoal'},
- {id:'p-livre',area:'pessoal',nome:'Livre',min:60,dias:[],vezes:1,desc:'finanças, leitura solta, folga'}];
 function exemplo(){
   return [
    {id:'exemplo-trabalho',doc:{nome:'Exemplo: projeto de trabalho',area:'trabalho',estado:'ativo',ciclo:'T1',pronto:'O critério de pronto do projeto',nota:'Projeto de exemplo: edite ou arquive.',ordem:0,passos:[{id:'1.1',c:'1.1',t:'Primeiro passo',status:'andamento'},{id:'1.2',c:'1.2',t:'Segundo passo',status:'pendente'},{id:'1.3',c:'1.3',t:'Medir o resultado',status:'pendente'}]}},
@@ -316,13 +307,12 @@ const projOfCode=c=>projects().find(p=>(p.passos||[]).some(s=>s.c===c));
 const ciProj=x=>x.projeto||(projOfCode(x.passo)||{}).id||'';
 const stepOf=(p,sid)=>p&&(p.passos||[]).find(s=>s.id===sid);
 const pct=p=>{const st=(p.passos||[]).filter(s=>!s.opt);return st.length?Math.round(100*st.filter(s=>s.status==='feito').length/st.length):null};
-const rotina=()=>(S.config.rotina&&S.config.rotina.blocos)||ROTINA0;
 const avisoTxt=()=>(S.config.geral&&S.config.geral.aviso)||'';
 const avisoPessoal=()=>!!avisoTxt()&&!(S.config.geral&&S.config.geral.avisoPessoalVisto);
 const checks=a=>(S.config.checks&&Array.isArray(S.config.checks[a])&&S.config.checks[a].length?S.config.checks[a]:CHECKS0[a]);
 const tabOf=area=>area==='trabalho'?'trabalho':'pessoal';
 
-function setSync(t,warn){const e=$('sync');e.textContent=t;e.classList.toggle('warn',!!warn)}
+function setSync(t,warn){const e=$('sync');e.textContent=t;e.hidden=!warn;e.classList.toggle('warn',!!warn)}
 function enable(){$('ci-save').disabled=false;$('oc-save').disabled=false}
 async function save(kind,id,obj){
   const prev=S[kind][id];S[kind][id]=obj;
@@ -341,21 +331,14 @@ const daysSince=d=>d?Math.round((parse(today())-parse(d))/864e5):null;
 
 /* ---------- header ---------- */
 let day=today();
-const isFlex=b=>!(b.dias&&b.dias.length);
-const vezes=b=>Math.max(1,Math.round(+b.vezes||1));
+const META=3; /* dias com avanço por semana */
 const weekDays=d=>{const m=monday(parse(d));return [0,1,2,3,4,5,6].map(i=>ymd(addDays(m,i)))};
-const doneInWeek=(d,bid)=>weekDays(d).filter(x=>dayState(x,bid).estado==='feito').length;
-const blocksOn=d=>{const w=parse(d).getDay();return rotina().filter(b=>!isFlex(b)&&b.dias.includes(w))};
-/* blocks to show on a day: fixed ones for that weekday + weekly-budget ones still open this week (or touched that day) */
-const blocksFor=d=>{const w=parse(d).getDay();return rotina().filter(b=>isFlex(b)?(doneInWeek(d,b.id)<vezes(b)||!!dayState(d,b.id).estado):b.dias.includes(w))};
-const dayState=(d,bid)=>((S.dias[d]&&S.dias[d].blocos)||{})[bid]||{};
+/* dia com avanço: algum registro, ou um bloco feito nas versões antigas do app */
+const avanco=d=>Object.values(S.checkins).some(x=>x.data===d)||Object.values((S.dias[d]&&S.dias[d].blocos)||{}).some(b=>b.estado==='feito');
 function renderHeader(){
-  const t=today(),bl=blocksFor(t),done=bl.filter(b=>dayState(t,b.id).estado==='feito').length;
-  $('dayline').innerHTML=bl.length?`<div class="ln-head"><span><b>Hoje</b> · ${bl.length} bloco${bl.length>1?'s':''}</span><span class="pct">${done}/${bl.length}</span></div>
-   <div class="track">${bl.map(b=>{const e=dayState(t,b.id).estado||'';return `<button type="button" class="st ${e}" data-goday="${esc(b.id)}" aria-label="${esc(b.nome)}: ${e||'a fazer'}"><span class="dot"></span><small>${esc(b.nome.replace(/ \((trabalho|pessoal)\)/,''))}</small></button>`}).join('')}</div>`
-   :'<div class="ln-head"><span><b>Hoje</b> · nenhum bloco na rotina</span></div>';
-  $('meters').innerHTML=AREAS.map(a=>{const ps=projects().filter(p=>p.area===a.k&&p.estado==='ativo'&&!p.arquivado),vs=ps.map(pct).filter(v=>v!==null),v=vs.length?Math.round(vs.reduce((x,y)=>x+y,0)/vs.length):0;
-    return `<div class="meter">${esc(a.n)}<b>${ps.length?v+'%':'–'}</b>${ps.length} ativo${ps.length===1?'':'s'}<div class="bar"><i style="width:${v}%"></i></div></div>`}).join('');
+  const t=today();
+  $('titulo').textContent=avanco(day)?(day===t?'Dia registrado':'Registrado em '+dm(day)):day===t?'O que andou hoje?':'O que andou em '+dm(day)+'?';
+  $('dots').innerHTML=weekDays(t).map((d,i)=>`<button type="button" data-day="${d}" class="${avanco(d)?'on':''}"${d===day?' aria-current="date"':''}${d>t?' disabled':''} aria-label="${DIAS[(i+1)%7]} ${dm(d)}${avanco(d)?', com avanço':''}">${'STQQSSD'[i]}</button>`).join('');
 }
 
 /* ---------- hoje ---------- */
@@ -369,42 +352,66 @@ function stepOptions(p,sel,blank){
 function renderSeed(){
   const empty=!Object.keys(S.projetos).length,lb=lastBackup(),ds=daysSince(lb);
   if(empty){$('seed').innerHTML=`<div class="alert"><b>Nenhum projeto ainda.</b><span>Importe o seu arquivo de projetos (.json) ou comece pelo exemplo e edite depois.</span><div class="acts" style="margin-top:0"><label class="btn sm" style="display:inline-flex;align-items:center;cursor:pointer">Importar arquivo<input type="file" id="seed-file" accept=".json,application/json" hidden></label><button class="btn ghost sm" type="button" id="seed-go">Carregar exemplo</button></div><p class="msg" id="seed-msg" role="status"></p></div>`;return}
-  $('seed').innerHTML=(ds===null||ds>=7)?`<div class="alert"><span>${ds===null?'Você ainda não exportou um backup.':'Último backup há '+ds+' dias.'} Os dados ficam só neste aparelho.</span><div><a class="btn ghost sm" style="display:inline-flex;align-items:center;text-decoration:none" href="#sexta" id="go-bk">Fazer backup</a></div></div>`:'';
+  $('seed').innerHTML=(ds===null?Object.keys(S.checkins).length:ds>=7)?`<div class="alert"><span>${ds===null?'Você ainda não exportou um backup.':'Último backup há '+ds+' dias.'} Os dados ficam só neste aparelho.</span><div><a class="btn ghost sm" style="display:inline-flex;align-items:center;text-decoration:none" href="#semana" id="go-bk">Fazer backup</a></div></div>`:'';
+}
+/* próximo passo: o que está em andamento, senão o primeiro que não está feito, bloqueado ou opcional */
+const proximo=p=>{const a=(p.passos||[]).filter(s=>s.status!=='feito'&&s.status!=='bloqueado'&&!s.opt);return a.find(s=>s.status==='andamento')||a[0]||null};
+const abertos=()=>projects().filter(p=>p.estado==='ativo'&&!p.arquivado&&(proximo(p)||!(p.passos||[]).length));
+/* foco: o primeiro projeto ativo de cada área, até três */
+const focos=()=>{const o=[];for(const p of abertos())if(o.length<3&&!o.some(x=>x.area===p.area))o.push(p);return o};
+const marcas=d=>Object.entries(S.checkins).filter(([,x])=>x.data===d&&x.marca);
+const marcaDe=(pid,sid)=>marcas(day).find(([,x])=>x.projeto===pid&&x.passo===sid);
+function cardHTML(p){
+  const s=proximo(p),sid=s?s.id:'',m=marcaDe(p.id,sid),on=m&&m[1].marca;
+  const b=(k,n)=>`<button type="button" data-mk="${k}" data-pid="${esc(p.id)}" data-sid="${esc(sid)}" aria-pressed="${on===k}">${on===k?'✓ ':''}${n}</button>`;
+  return `<div class="card"><div><span class="meta">${esc(AN[p.area]||p.area)} · ${esc(p.nome)}</span><p>${esc(s?s.t:p.nome)}</p></div><div class="seg">${b('avancei','Avancei')}${s?b('terminei','Terminei'):''}</div></div>`;
 }
 function renderHoje(){
-  const w=parse(day).getDay();
-  $('d-lbl').textContent=DIAS[w]+' '+dm(day)+(day===today()?' · hoje':'');
-  const bl=blocksFor(day);
-  $('blocks').innerHTML=bl.length?['trabalho','pessoal'].map(ar=>{const g=bl.filter(b=>b.area===ar);if(!g.length)return '';
-   return `<div class="grp"><h3>${ar==='trabalho'?'Trabalho':'Pessoal'}</h3><span>${hm(g.reduce((t,b)=>t+(+b.min||0),0))}</span></div>`+g.map(b=>{const st=dayState(day,b.id),p=proj(st.projeto);
-    return `<div class="block"><div class="bh"><b>${esc(b.nome)}</b><span>${esc(hm(+b.min||0))}${isFlex(b)?' · '+doneInWeek(day,b.id)+'/'+vezes(b)+' na semana':''}</span></div>${b.desc?`<span class="note">${esc(b.desc)}</span>`:''}
-    <div class="two"><select data-bproj="${esc(b.id)}" aria-label="Projeto do bloco">${projOptions(a=>ar==='trabalho'?a==='trabalho':a!=='trabalho',st.projeto,'Projeto…')}</select>
-    <select data-bstep="${esc(b.id)}" aria-label="Passo do bloco">${stepOptions(p,st.passo,'Passo…')}</select></div>
-    <div class="seg"><button type="button" data-bset="${esc(b.id)}:feito" aria-pressed="${st.estado==='feito'}">Feito</button><button type="button" data-bset="${esc(b.id)}:pulado" aria-pressed="${st.estado==='pulado'}">Pulado</button><button type="button" data-bci="${esc(b.id)}" aria-pressed="false">Check-in</button></div></div>`}).join('')}).join('')
-   :'<p class="note">Nada pendente para este dia: os blocos da semana já foram feitos. Use "Ajustar rotina" para mudar.</p>';
+  const f=focos(),tem=Object.keys(S.projetos).length,outros=abertos().length>f.length,w=parse(day).getDay();
+  $('cards').innerHTML=((w===5||w===6||w===0)&&tem&&!(S.semanas[ymd(monday(parse(day)))]||{}).resp?'<div class="alert"><span>Hora de fechar a semana: 3 perguntas e um backup.</span><div><a class="btn ghost sm lnk" style="display:inline-flex" href="#semana">Fechar a semana</a></div></div>':'')
+   +(f.length?f.map(cardHTML).join(''):tem?'<p class="note">Todos os passos ativos estão feitos. Escolha o próximo em Projetos.</p>':'')
+   +(outros?'<div class="acts"><button class="btn ghost wide" type="button" id="outro">Avancei em outra coisa</button></div>':'');
+  const ms=marcas(day);
+  $('feitos').innerHTML=ms.length?`<div class="grp"><h3>Registrado</h3></div><ul class="log">${ms.map(([id,x])=>`<li><span>${x.marca==='terminei'?'✓ ':''}${esc((stepOf(proj(x.projeto),x.passo)||{}).t||ciLabel(x))}<small>${x.marca==='terminei'?'Terminei':'Avancei'}${x.nota?' · '+esc(x.nota):''}</small></span><span style="display:flex;gap:6px"><button type="button" class="del" data-nota="${esc(id)}">Nota</button><button type="button" class="del" data-undo="${esc(id)}">Desfazer</button></span></li>`).join('')}</ul>`:'';
 }
-async function setBlock(bid,patch){
-  const d=clone(S.dias[day]);d.blocos=d.blocos||{};d.blocos[bid]=Object.assign({},d.blocos[bid],patch);
-  try{await save('dias',day,d)}catch(e){setSync('Não salvou ('+(e.code||'erro')+')',true)}
+let ultimo=0;
+async function marcar(pid,sid,tipo){
+  if(Date.now()-ultimo<500)return;ultimo=Date.now(); /* toque duplo não pode fechar também o passo seguinte */
+  const ex=marcaDe(pid,sid),s=stepOf(proj(pid),sid);
+  if(ex&&ex[1].marca===tipo)return desfazer(ex[0]);
+  const x=ex?Object.assign(clone(ex[1]),{marca:tipo}):{data:day,projeto:pid,passo:sid,minutos:0,nota:'',bloqueio:false,destrava:'',marca:tipo,antes:s?s.status:'',criado:new Date().toISOString()};
+  await save('checkins',ex?ex[0]:newId(),x);
+  if(s&&tipo==='terminei')await setStep(pid,sid,'feito',day);
+  else if(s&&s.status==='pendente')await setStep(pid,sid,'andamento');
+}
+async function desfazer(id){
+  const x=S.checkins[id];if(!x)return;
+  await del('checkins',id);
+  const s=stepOf(proj(x.projeto),x.passo);if(!s||!x.antes)return;
+  if(x.marca==='terminei'&&s.status==='feito')await setStep(x.projeto,x.passo,x.antes);
+  else if(x.marca==='avancei'&&s.status==='andamento'&&!Object.values(S.checkins).some(y=>y.projeto===x.projeto&&y.passo===x.passo))await setStep(x.projeto,x.passo,x.antes);
+}
+function editNota(id){
+  openSheet(`<h2>Nota</h2><div class="panel"><label>Uma linha, se quiser<input id="n-txt" maxlength="140" value="${esc((S.checkins[id]||{}).nota)}"></label><div class="acts"><button class="btn" type="button" id="n-save" data-id="${esc(id)}">Salvar</button><button class="btn ghost" type="button" id="e-cancel">Cancelar</button></div></div>`);
+  $('n-txt').focus();
 }
 
 /* ---------- projetos ---------- */
-let fArea='todas',fEst='ativo';const open=new Set();
+let fEst='ativo';const open=new Set();
 function renderProjects(){
   const al=avisoPessoal()&&Object.keys(S.projetos).length;
   $('p-alert').innerHTML=al?`<div class="alert"><span>${esc(avisoTxt())}</span><div><button class="btn ghost sm" type="button" id="aviso-ok">Revisão feita, esconder aviso</button></div></div>`:'';
-  $('p-area').innerHTML=[['todas','Todas'],...AREAS.map(a=>[a.k,a.n])].map(([k,n])=>`<button type="button" class="pill" data-farea="${k}" aria-pressed="${fArea===k}">${n}</button>`).join('');
   $('p-est').innerHTML=[['ativo','Ativos'],['estacionado','Estacionados'],['concluido','Concluídos'],['arquivado','Arquivados']].map(([k,n])=>`<button type="button" class="pill" data-fest="${k}" aria-pressed="${fEst===k}">${n}</button>`).join('');
-  const ps=projects().filter(p=>(fArea==='todas'||p.area===fArea)&&(fEst==='arquivado'?p.arquivado:!p.arquivado&&p.estado===fEst));
+  const ps=projects().filter(p=>fEst==='arquivado'?p.arquivado:!p.arquivado&&p.estado===fEst);
   $('plist').innerHTML=ps.length?ps.map(p=>{const v=pct(p),ss=p.passos||[],nx=ss.find(s=>s.status!=='feito'&&!s.opt);
     return `<details class="proj" data-pid="${esc(p.id)}"${open.has(p.id)?' open':''}><summary><div><h3>${esc(p.nome)}</h3><span class="meta">${esc(AN[p.area]||p.area)}${p.ciclo?' · '+esc(p.ciclo):''} · ${esc(ESTADOS[p.estado]||p.estado)}${nx?' · próximo: '+esc(nx.c||nx.t):''}</span>${v!==null?`<div class="pbar"><i style="width:${v}%"></i></div>`:''}</div><span class="ppct">${v!==null?v+'%':''}</span></summary>
     <div class="pbody">${p.nota?`<p class="pdone">${esc(p.nota)}</p>`:''}${p.pronto?`<p class="pdone"><b>Pronto quando:</b> ${esc(p.pronto)}</p>`:''}
     ${ss.map(s=>`<div class="row"><span class="code">${esc(s.c||'')}</span><span class="ttl">${esc(s.t)}${s.opt||s.doneAt?`<span class="meta">${[s.opt?'opcional':'',s.status==='feito'&&s.doneAt?'feito '+dm(s.doneAt):''].filter(Boolean).join(' · ')}</span>`:''}</span><select class="s-${esc(s.status)}" data-sst="${esc(p.id)}|${esc(s.id)}" aria-label="Status">${Object.entries(STATUS).map(([k,n])=>`<option value="${k}"${k===s.status?' selected':''}>${n}</option>`).join('')}</select></div>`).join('')||'<p class="note">Sem passos ainda.</p>'}
     <div class="acts"><button class="btn ghost sm" type="button" data-pedit="${esc(p.id)}">Editar</button><button class="btn ghost sm" type="button" data-pmove="${esc(p.id)}|-1" aria-label="Subir">↑</button><button class="btn ghost sm" type="button" data-pmove="${esc(p.id)}|1" aria-label="Descer">↓</button></div></div></details>`}).join(''):'<p class="note">Nenhum projeto neste filtro.</p>';
 }
-async function setStep(pid,sid,st){
+async function setStep(pid,sid,st,d){
   const p=clone(S.projetos[pid]);const s=(p.passos||[]).find(x=>x.id===sid);if(!s||s.status===st)return;
-  if(st==='feito')s.doneAt=today();else delete s.doneAt;
+  if(st==='feito')s.doneAt=d||today();else delete s.doneAt;
   s.status=st;await save('projetos',pid,p);
 }
 async function moveProj(pid,dir){
@@ -419,7 +426,7 @@ let draft=null;
 function openSheet(html){$('sheet-in').innerHTML=html;$('sheet').hidden=false;document.body.style.overflow='hidden'}
 function closeSheet(){$('sheet').hidden=true;$('sheet-in').innerHTML='';document.body.style.overflow='';draft=null}
 function editProject(pid){
-  const p=pid?clone(S.projetos[pid]):{nome:'',area:fArea==='todas'?'pessoal':fArea,estado:'ativo',ciclo:'',pronto:'',nota:'',passos:[],ordem:projects().length};
+  const p=pid?clone(S.projetos[pid]):{nome:'',area:'pessoal',estado:'ativo',ciclo:'',pronto:'',nota:'',passos:[],ordem:projects().length};
   draft={id:pid||newId(),isNew:!pid,p};
   openSheet(`<h2>${pid?'Editar projeto':'Novo projeto'}</h2><div class="panel">
    <label>Nome<input id="e-nome" maxlength="80" value="${esc(p.nome)}"></label>
@@ -446,20 +453,6 @@ async function saveProject(){
   try{await save('projetos',draft.id,p);open.add(draft.id);closeSheet()}catch(e){$('e-msg').textContent='Não salvou ('+(e.code||'erro')+').';$('e-msg').className='msg err'}
 }
 
-/* ---------- sheet: routine editor ---------- */
-function editRotina(){
-  draft={rot:clone(rotina())};
-  openSheet(`<h2>Ajustar rotina</h2><p class="note">Nome, minutos e dias de cada bloco. Sem dia marcado, o bloco é flexível: entra no orçamento da semana (vezes por semana) e aparece em Hoje até ser feito.</p><div id="r-list"></div>
-   <div class="acts"><button class="btn ghost sm" type="button" data-radd="trabalho">+ bloco de trabalho</button><button class="btn ghost sm" type="button" data-radd="pessoal">+ bloco pessoal</button></div>
-   <div class="acts"><button class="btn" type="button" id="r-save">Salvar rotina</button><button class="btn ghost" type="button" id="e-cancel">Cancelar</button><button class="btn ghost" type="button" id="r-reset">Voltar ao padrão</button></div><p class="msg" id="r-msg"></p>`);
-  drawRot();
-}
-function syncRot(){document.querySelectorAll('[data-rn]').forEach(i=>{draft.rot[+i.dataset.rn].nome=i.value});document.querySelectorAll('[data-rm]').forEach(i=>{draft.rot[+i.dataset.rm].min=Math.max(0,+i.value||0)});document.querySelectorAll('[data-rd]').forEach(i=>{draft.rot[+i.dataset.rd].desc=i.value});document.querySelectorAll('[data-rv]').forEach(i=>{draft.rot[+i.dataset.rv].vezes=Math.max(1,+i.value||1)})}
-function drawRot(){
-  $('r-list').innerHTML=['trabalho','pessoal'].map(ar=>`<div class="grp"><h3>${ar==='trabalho'?'Trabalho':'Pessoal'}</h3></div>`+draft.rot.map((b,i)=>b.area!==ar?'':`<div class="edblk"><div class="ed blk"><input data-rn="${i}" maxlength="40" value="${esc(b.nome)}" aria-label="Nome do bloco"><input data-rm="${i}" type="number" inputmode="numeric" min="0" max="600" value="${+b.min||0}" aria-label="Minutos"><button class="ib" type="button" data-rx="${i}" aria-label="Remover bloco">✕</button>
-   <div class="days">${DIAS.map((d,w)=>`<button type="button" data-rw="${i}|${w}" aria-pressed="${(b.dias||[]).includes(w)}">${d}</button>`).join('')}${isFlex(b)?`<label style="display:flex;align-items:center;gap:6px;font-weight:400">vezes/semana<input data-rv="${i}" type="number" inputmode="numeric" min="1" max="14" value="${vezes(b)}" style="width:4.5em;min-height:34px;padding:4px 8px"></label>`:''}</div></div><input data-rd="${i}" maxlength="80" value="${esc(b.desc||'')}" placeholder="o quê" aria-label="Descrição" style="margin-top:6px"></div>`).join('')).join('');
-}
-
 /* ---------- check-in ---------- */
 function renderCiSelects(){
   const sp=$('ci-proj'),cur=sp.value;
@@ -475,15 +468,8 @@ const ciLabel=x=>{const p=proj(ciProj(x)),s=stepOf(p,x.passo);return (p?p.nome:'
 function renderCheckins(){
   const all=sortDesc(S.checkins),tot=all.reduce((a,[,x])=>a+(+x.minutos||0),0);
   $('ci-tot').textContent=all.length?all.length+' · '+hm(tot):'';
-  $('ci-log').innerHTML=all.length?all.slice(0,12).map(([id,x])=>`<li><span><b>${esc(ciLabel(x))}</b> · ${esc(hm(+x.minutos||0))} ${x.bloqueio?'<span class="tag b">bloqueio</span>':''}<small>${esc(dm(x.data))}${x.nota?' · '+esc(x.nota):''}${x.bloqueio&&x.destrava?' · destrava: '+esc(x.destrava):''}</small></span><button type="button" class="del" data-del="checkins:${esc(id)}">Apagar</button></li>`).join(''):'<li><span class="note">Nenhum check-in ainda. O primeiro leva 30 segundos.</span></li>';
+  $('ci-log').innerHTML=all.length?all.slice(0,12).map(([id,x])=>`<li><span><b>${esc(ciLabel(x))}</b>${x.marca?' · '+x.marca:''}${+x.minutos?' · '+esc(hm(+x.minutos)):''} ${x.bloqueio?'<span class="tag b">bloqueio</span>':''}<small>${esc(dm(x.data))}${x.nota?' · '+esc(x.nota):''}${x.bloqueio&&x.destrava?' · destrava: '+esc(x.destrava):''}</small></span><button type="button" class="del" data-del="checkins:${esc(id)}">Apagar</button></li>`).join(''):'<li><span class="note">Nenhum registro ainda.</span></li>';
 }
-function goCheckin(pid,sid,min){
-  location.hash='checkin';$('ci-proj').innerHTML=projOptions(null,pid);$('ci-proj').value=pid||'';
-  $('ci-passo').innerHTML=stepOptions(proj(pid),sid);$('ci-passo').value=sid||'';
-  if(min){$('ci-min').value=min;pre.querySelectorAll('.pill').forEach(p=>p.setAttribute('aria-pressed',p.dataset.m===String(min)))}
-  $('ci-data').value=day;
-}
-
 /* ---------- ocorrências ---------- */
 function csvRows(){
   const H=['data','tipo','cliente_anonimo','minutos_perdidos','descricao_curta','causa','versao_tag'];
@@ -510,6 +496,11 @@ function renderOcorr(){
 let wk=monday(new Date()),sx='pessoal';
 function weekChecks(a){const w=S.semanas[a]||{};const c=w.checks;if(Array.isArray(c))return {trabalho:c,pessoal:[]};return c||{}}
 function renderWeek(){
+  {const ds=weekDays(ymd(wk)),n=ds.filter(avanco).length,r=(S.semanas[ymd(wk)]||{}).resp||{};
+   $('sem-dias').textContent=n+(n===1?' dia':' dias');$('sem-txt').textContent=n>=META?'com avanço. Meta da semana batida.':'com avanço. A meta é '+META+'.';
+   for(const k of ['fiz','trava','foco']){const i=$('sem-'+k);if(document.activeElement!==i||i.dataset.wk!==ymd(wk))i.value=r[k]||'';i.dataset.wk=ymd(wk)}
+   const f=[];projects().forEach(p=>(p.passos||[]).forEach(s=>{if(s.status==='feito'&&ds.includes(s.doneAt))f.push(s.t)}));
+   $('sem-done').innerHTML=f.length?`<p class="note"><b>Passos terminados na semana:</b> ${f.map(esc).join('; ')}</p>`:''}
   const a=ymd(wk),b=ymd(addDays(wk,6)),inW=d=>d&&d>=a&&d<=b,inTab=area=>tabOf(area)===sx;
   $('sx-tab').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===sx));
   $('wk-lbl').textContent=dm(a)+' a '+dm(b)+(a===ymd(monday(new Date()))?' · esta semana':'');
@@ -518,10 +509,8 @@ function renderWeek(){
   const done=[];ps.forEach(p=>(p.passos||[]).forEach(s=>{if(s.status==='feito'&&inW(s.doneAt))done.push([p,s])}));
   const blk=ci.filter(x=>x.bloqueio),now=[];ps.forEach(p=>(p.passos||[]).forEach(s=>{if(s.status==='bloqueado'&&!blk.some(x=>x.passo===s.id&&ciProj(x)===p.id))now.push([p,s])}));
   const mins=ci.reduce((t,x)=>t+(+x.minutos||0),0);
-  let bt=0,bd=0;for(let i=0;i<7;i++){const d=ymd(addDays(wk,i));blocksOn(d).filter(x=>x.area===sx).forEach(x=>{bt++;if(dayState(d,x.id).estado==='feito')bd++})}
-  rotina().filter(x=>x.area===sx&&isFlex(x)).forEach(x=>{bt+=vezes(x);bd+=Math.min(vezes(x),doneInWeek(a,x.id))});
   const oc=sx==='trabalho'?Object.values(S.ocorr).filter(x=>inW(x.data)):[],lost=oc.reduce((t,x)=>t+(+x.minutos_perdidos||0),0);
-  const figs=[[bd+'/'+bt,'blocos feitos'],[hm(mins),'em check-ins'],[done.length,'passos concluídos'],[blk.length+now.length,'bloqueios']];
+  const figs=[[hm(mins),'em registros detalhados'],[done.length,'passos concluídos'],[blk.length+now.length,'bloqueios']];
   if(sx==='trabalho')figs.splice(3,0,[oc.length,'ocorrências · '+hm(lost)+' perdidos']);
   $('wk-figs').innerHTML=figs.map(([v,l])=>`<div class="fig"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   const ck=weekChecks(a)[sx]||[];
@@ -540,10 +529,10 @@ function renderWeek(){
 function render(){renderHeader();renderSeed();renderHoje();renderProjects();renderCiSelects();renderCheckins();renderOcorr();renderWeek()}
 
 /* ---------- views ---------- */
-const VIEWS={hoje:'hoje',projetos:'projetos',checkin:'checkin',ocorrencias:'ocorr',sexta:'sexta'};
+const VIEWS={semana:'sexta',hoje:'hoje',projetos:'projetos',checkin:'checkin',ocorrencias:'ocorr',sexta:'sexta'};
 function route(){
   const v=VIEWS[location.hash.slice(1)]||'hoje';
-  for(const k of Object.values(VIEWS))$('v-'+k).hidden=k!==v;
+  for(const k of new Set(Object.values(VIEWS)))$('v-'+k).hidden=k!==v;
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
@@ -554,40 +543,35 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.
 document.addEventListener('change',e=>{
   const t=e.target,ds=t.dataset;
   if(ds.sst){const [pid,sid]=ds.sst.split('|');setStep(pid,sid,t.value).catch(fail)}
-  if(ds.bproj){setBlock(ds.bproj,{projeto:t.value,passo:''})}
-  if(ds.bstep){setBlock(ds.bstep,{passo:t.value})}
-  if(ds.wchk!==undefined){const a=ymd(wk),c=clone(weekChecks(a)),arr=(c[sx]||[]).slice();arr[+ds.wchk]=t.checked;for(let i=0;i<checks(sx).length;i++)arr[i]=!!arr[i];c[sx]=arr;save('semanas',a,{checks:c}).catch(fail)}
+  if(ds.resp){const a=ds.wk,r=clone((S.semanas[a]||{}).resp);r[ds.resp]=t.value.trim();save('semanas',a,Object.assign(clone(S.semanas[a]),{resp:r})).catch(fail)}
+  if(ds.wchk!==undefined){const a=ymd(wk),c=clone(weekChecks(a)),arr=(c[sx]||[]).slice();arr[+ds.wchk]=t.checked;for(let i=0;i<checks(sx).length;i++)arr[i]=!!arr[i];c[sx]=arr;save('semanas',a,Object.assign(clone(S.semanas[a]),{checks:c})).catch(fail)}
   if(t.id==='ci-proj'){const p=proj(t.value);$('ci-passo').innerHTML=stepOptions(p,((p&&(p.passos||[]).find(s=>s.status==='andamento'||(s.status!=='feito'&&!s.opt)))||{}).id)}
 });
 document.addEventListener('click',async e=>{
   const c=k=>e.target.closest('['+k+']');let el;
   if(e.target.id==='sheet'){closeSheet();return}
-  if((el=c('data-goday'))){day=today();location.hash='hoje';renderHoje();return}
-  if((el=c('data-bset'))){const [bid,st]=el.dataset.bset.split(':');setBlock(bid,{estado:dayState(day,bid).estado===st?'':st});return}
-  if((el=c('data-bci'))){const bid=el.dataset.bci,st=dayState(day,bid),b=rotina().find(x=>x.id===bid);goCheckin(st.projeto,st.passo,b&&b.min);return}
-  if((el=c('data-farea'))){fArea=el.dataset.farea;renderProjects();return}
+  if((el=c('data-day'))){day=el.dataset.day;location.hash='hoje';renderHeader();renderHoje();return}
+  if((el=c('data-mk'))){const naFolha=!!el.closest('#sheet');marcar(el.dataset.pid,el.dataset.sid,el.dataset.mk).then(()=>{if(naFolha)closeSheet()}).catch(fail);return}
+  if((el=c('data-undo'))){desfazer(el.dataset.undo).catch(fail);return}
+  if((el=c('data-nota'))){editNota(el.dataset.nota);return}
   if((el=c('data-fest'))){fEst=el.dataset.fest;renderProjects();return}
   if((el=c('data-pedit'))){editProject(el.dataset.pedit);return}
   if((el=c('data-pmove'))){const [pid,d]=el.dataset.pmove.split('|');moveProj(pid,+d).catch(fail);return}
   if((el=c('data-eop'))){syncSteps();const [i,op]=el.dataset.eop.split('|'),n=+i,a=draft.p.passos;if(op==='x')a.splice(n,1);else{const j=n+ +op;if(j>=0&&j<a.length)[a[n],a[j]]=[a[j],a[n]]}drawSteps();return}
-  if((el=c('data-rw'))){syncRot();const [i,w]=el.dataset.rw.split('|').map(Number),b=draft.rot[i];b.dias=b.dias||[];b.dias=b.dias.includes(w)?b.dias.filter(x=>x!==w):b.dias.concat(w).sort();drawRot();return}
-  if((el=c('data-rx'))){syncRot();draft.rot.splice(+el.dataset.rx,1);drawRot();return}
-  if((el=c('data-radd'))){syncRot();draft.rot.push({id:newId(),area:el.dataset.radd,nome:'Novo bloco',min:60,dias:[],vezes:1,desc:''});drawRot();return}
   if((el=c('data-del'))){if(!el.classList.contains('arm')){el.classList.add('arm');el.textContent='Confirmar';setTimeout(()=>{el.classList.remove('arm');el.textContent='Apagar'},3000);return}
     const [k,id]=el.dataset.del.split(':');del(k,id).catch(fail);return}
   switch(e.target.id){
     case 'seed-go':{e.target.disabled=true;try{for(const {id,doc} of exemplo())await save('projetos',id,doc)}catch(err){fail(err)}break}
-    case 'go-bk':setTimeout(()=>{$('bk').open=true;$('bk').scrollIntoView({block:'start'})},60);break;
+    case 'go-bk':setTimeout(()=>{$('bk-exp').scrollIntoView({block:'center'})},60);break;
     case 'aviso-ok':save('config','geral',Object.assign(clone(S.config.geral),{avisoPessoalVisto:true})).catch(fail);break;
     case 'p-new':editProject(null);break;
-    case 'rot-edit':editRotina();break;
+    case 'outro':{const f=focos().map(p=>p.id);openSheet('<h2>Avancei em outra coisa</h2>'+abertos().filter(p=>!f.includes(p.id)).map(cardHTML).join('')+'<div class="acts"><button class="btn ghost" type="button" id="e-cancel">Fechar</button></div>');break}
+    case 'n-save':{const id=e.target.dataset.id;try{await save('checkins',id,Object.assign(clone(S.checkins[id]),{nota:$('n-txt').value.trim()}));closeSheet()}catch(err){fail(err)}break}
     case 'e-cancel':closeSheet();break;
     case 'e-save':saveProject();break;
     case 'e-addb':{syncSteps();const v=$('e-add').value.trim();if(v){const m=v.match(/^([0-9A-Za-z]+\.\d+) (.*)$/),s={id:'s'+newId(),t:m?m[2]:v,status:'pendente'};if(m)s.c=m[1];draft.p.passos.push(s);$('e-add').value='';drawSteps()}$('e-add').focus();break}
     case 'e-arch':{const p=clone(S.projetos[draft.id]);p.arquivado=!p.arquivado;try{await save('projetos',draft.id,p);closeSheet()}catch(err){fail(err)}break}
     case 'e-del':{const b=e.target;if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Confirmar: apagar de vez';return}try{await del('projetos',draft.id);closeSheet()}catch(err){fail(err)}break}
-    case 'r-save':{syncRot();try{await save('config','rotina',{blocos:draft.rot.filter(b=>b.nome.trim())});closeSheet()}catch(err){$('r-msg').textContent='Não salvou.';$('r-msg').className='msg err'}break}
-    case 'r-reset':draft.rot=clone(ROTINA0);drawRot();break;
   }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet();if(e.key==='Enter'&&e.target.id==='e-add'){e.preventDefault();$('e-addb').click()}});
@@ -681,13 +665,11 @@ async function importJSON(text,msgId){
   if(!mirror()){flash(msgId,'Não coube no armazenamento do aparelho.',true);return}
   render();flash(msgId,n+' itens importados.');return n;
 }
-$('bk-imp').addEventListener('click',async()=>{if(await importJSON($('bk-in').value,'bk-msg'))$('bk-in').value=''});
-document.addEventListener('change',async e=>{const t=e.target;if((t.id==='bk-file'||t.id==='seed-file')&&t.files&&t.files[0]){const txt=await t.files[0].text();await importJSON(txt,t.id==='bk-file'?'bk-msg':'seed-msg');t.value=''}});
+$('bk-imp').addEventListener('click',async()=>{if(await importJSON($('bk-in').value,'imp-msg'))$('bk-in').value=''});
+document.addEventListener('change',async e=>{const t=e.target;if((t.id==='bk-file'||t.id==='seed-file')&&t.files&&t.files[0]){const txt=await t.files[0].text();await importJSON(txt,t.id==='bk-file'?'imp-msg':'seed-msg');t.value=''}});
 $('sx-tab').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;sx=b.dataset.a;renderWeek()});
 $('wk-prev').addEventListener('click',()=>{wk=addDays(wk,-7);renderWeek()});
 $('wk-next').addEventListener('click',()=>{wk=addDays(wk,7);renderWeek()});
-$('d-prev').addEventListener('click',()=>{day=ymd(addDays(parse(day),-1));renderHoje()});
-$('d-next').addEventListener('click',()=>{day=ymd(addDays(parse(day),1));renderHoje()});
 
 /* ---------- start ---------- */
 const showToday=()=>{$('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
