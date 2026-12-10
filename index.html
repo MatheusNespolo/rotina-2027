@@ -22,6 +22,8 @@
    LAYOUT phone first: band, then the active tab, tab bar fixed at the bottom; one centred column on a laptop */
 :root{color-scheme:light dark;--hd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;--tx:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#0e1a17,#e6efe9);--mute:light-dark(#5b6b66,#93a59f);--line:light-dark(#dfe7e3,#22332d);--panel:light-dark(#f4f8f6,#12201b);--band:#00463c;--lime:#e6f5c8;--ok:#00a862;--bad:#ff6f59;--rail:#3d7067;--warn:light-dark(#fff3d6,#3a2f14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* iOS anterior ao 17.5 não tem light-dark(): usa o tema claro */
+@supports not (color:light-dark(#000,#fff)){:root{color-scheme:light;--bg:#ffffff;--ink:#0e1a17;--mute:#5b6b66;--line:#dfe7e3;--panel:#f4f8f6;--warn:#fff3d6}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--tx);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
