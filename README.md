@@ -1,6 +1,6 @@
 # Rotina 2027
 
-App web para acompanhar no celular a rotina semanal e os projetos por área (Trabalho, Pessoal, Renda extra, Conteúdo): blocos do dia, check-in diário, registro de ocorrências com CSV e revisão de sexta.
+App web para acompanhar no celular a rotina semanal e os projetos por área (Trabalho, Pessoal, Renda extra, Conteúdo): o próximo passo de cada área, registro em um toque, ocorrências com CSV e revisão da semana.
 
 Funciona sem login e sem servidor: os dados ficam **só no aparelho** (armazenamento do navegador). Depois do primeiro acesso, abre sem internet.
 
@@ -23,7 +23,7 @@ O repositório é público: não coloque dados pessoais no código. Seus projeto
 
 1. Coloque o `seed-pessoal.json` no iCloud Drive (ou envie para o iPhone pelo app Arquivos).
 2. No app, tela **Hoje** → **Importar arquivo** → escolha o `seed-pessoal.json`.
-   (Depois, a importação também fica em **Sexta → Backup de tudo**.)
+   (Depois, a importação também fica em **Semana → Importar e restaurar**.)
 
 O app abre vazio; sem o seed, use **Carregar exemplo** e edite.
 
@@ -31,7 +31,7 @@ O app abre vazio; sem o seed, use **Carregar exemplo** e edite.
 
 O iOS pode apagar dados de sites pouco usados, e PC e iPhone não sincronizam entre si.
 
-- Toda sexta: **Sexta → Backup de tudo → Exportar JSON**; no iPhone abre o menu Compartilhar, escolha **Salvar em Arquivos** (iCloud Drive). Se cancelar, o backup não conta. O app avisa em **Hoje** quando passar de 7 dias sem backup.
+- Toda sexta: **Semana → Fazer backup**; no iPhone abre o menu Compartilhar, escolha **Salvar em Arquivos** (iCloud Drive). Se cancelar, o backup não conta. O app avisa em **Hoje** quando passar de 7 dias sem backup.
 - Para restaurar ou levar para outro aparelho: **Importar arquivo** com o JSON exportado (mescla com o que já existe).
 
 ## 5. Atualizar o plano sem perder o que já foi feito
@@ -44,13 +44,16 @@ Quando o plano muda (rotina, checklists, projetos novos), o `seed-pessoal.json` 
 
 Pode importar de novo sem duplicar nada. Faça um backup antes, por garantia.
 
-## Blocos da semana
+## Como usar no dia a dia
 
-Na rotina, um bloco **sem dia marcado** é um orçamento da semana: aparece em **Hoje** até ser feito as vezes previstas (ex.: 1 vez por semana) e conta na revisão de sexta. Blocos **com dia** (registro diário, revisão de sexta) aparecem só nesses dias.
+- **Hoje** mostra até 3 passos, um por área. Toque em **Avancei** ou **Terminei**: o dia está registrado. A nota é opcional e dá para desfazer.
+- As bolinhas do topo são os dias da semana; toque num dia passado para registrar o que esqueceu.
+- **Perdi tempo no suporte** registra versão errada ou ambiente difícil de reproduzir, só com código anônimo de cliente.
+- **Semana** tem 3 perguntas, o backup e, recolhidos, a revisão completa e o histórico. A meta é avançar em 3 dias.
 
 ## Atualizar o app
 
-Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v5`) e o número em "Versão do app" no `index.html`, e faça commit + push pelo GitHub Desktop. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Sexta → Backup de tudo → "Versão do app"**.
+Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v6`) e o número em "Versão do app" no `index.html`, e faça commit + push pelo GitHub Desktop. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Semana → Importar e restaurar → "Versão do app"**.
 
 ## Arquivos
 
