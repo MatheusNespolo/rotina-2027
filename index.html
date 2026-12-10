@@ -622,15 +622,26 @@ $('f-oc').addEventListener('submit',async e=>{
   catch(err){flash('oc-msg','Não salvou ('+(err.code||'erro')+').',true)}
   $('oc-save').disabled=false;
 });
-function giveFile(name,text,type,msgId){
-  try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);flash(msgId,'Arquivo '+name+' gerado.');return true}
+/* No celular abre o menu Compartilhar ("Salvar em Arquivos"): o link de download falha no app instalado do iOS.
+   Devolve true só quando a entrega foi concluída (compartilhado, ou baixado e confirmado no celular). */
+const celular=()=>navigator.maxTouchPoints>1&&matchMedia('(pointer:coarse)').matches;
+async function giveFile(name,text,type,msgId){
+  if(celular()&&navigator.canShare)try{
+    const f=new File([text],name,{type});
+    if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});flash(msgId,'Arquivo '+name+' exportado.');return true}
+  }catch(e){if(e.name==='AbortError'){flash(msgId,'Exportação cancelada.',true);return false}}
+  if(!download(name,text,type,msgId))return false;
+  return !celular()||confirm('O arquivo foi salvo?');
+}
+function download(name,text,type,msgId){
+  try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);flash(msgId,'Arquivo '+name+' gerado.');return true}
   catch(e){flash(msgId,'Não deu para baixar; use Copiar.',true);return false}
 }
 async function copy(text,msgId){try{await navigator.clipboard.writeText(text);flash(msgId,'Copiado.');return true}catch(e){flash(msgId,'Não deu para copiar; selecione o texto.',true);return false}}
 $('oc-csv').addEventListener('click',()=>giveFile('ocorrencias.csv',csvRows(),'text/csv','oc-cmsg'));
 $('oc-copy').addEventListener('click',()=>{const t=csvRows();const o=$('oc-out');o.hidden=false;o.value=t;copy(t,'oc-cmsg')});
 const backup=()=>JSON.stringify({app:'rotina2027',versao:1,exportado:new Date().toISOString(),...S},null,1);
-$('bk-exp').addEventListener('click',()=>{if(giveFile('rotina2027-backup-'+today()+'.json',backup(),'application/json','bk-msg')){markBackup();renderSeed();renderWeek()}});
+$('bk-exp').addEventListener('click',async()=>{if(await giveFile('rotina2027-backup-'+today()+'.json',backup(),'application/json','bk-msg')){markBackup();renderSeed();renderWeek()}});
 $('bk-copy').addEventListener('click',async()=>{if(await copy(backup(),'bk-msg')){markBackup();renderSeed();renderWeek()}});
 const okId=id=>/^[\w.\-:@+~]+$/.test(id);
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
