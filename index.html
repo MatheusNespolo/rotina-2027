@@ -39,6 +39,7 @@ header h1{font-size:26px}
 .wd button{font:600 14px var(--tx);min-height:44px;border-radius:99px;border:2px solid var(--rail);background:none;color:#fff;cursor:pointer;padding:0}
 .wd button.on{background:var(--lime);border-color:var(--lime);color:#1d3a10}
 .wd button[aria-current]{outline:2px solid #fff;outline-offset:2px}
+.wd button.fds{border-style:dashed;opacity:.75}
 .wd button:disabled{opacity:.45;cursor:default}
 .card{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:10px}
 .lnk{display:flex;align-items:center;justify-content:center;text-decoration:none}
@@ -250,7 +251,7 @@ nav a[aria-current=page] svg{stroke:var(--ok)}
     <label style="margin-top:12px">Ou cole o JSON<textarea id="bk-in"></textarea></label>
     <div class="acts"><button class="btn ghost" id="bk-imp" type="button">Importar e mesclar</button></div>
     <p class="msg" id="imp-msg" role="status"></p>
-    <p class="note">Versão do app: 5</p>
+    <p class="note">Versão do app: 6</p>
   </details>
 </section>
 </main>
@@ -331,14 +332,15 @@ const daysSince=d=>d?Math.round((parse(today())-parse(d))/864e5):null;
 
 /* ---------- header ---------- */
 let day=today();
-const META=3; /* dias com avanço por semana */
+const META=3; /* dias úteis com avanço por semana; sábado e domingo são descanso e não contam */
+const util=d=>{const w=parse(d).getDay();return w>=1&&w<=5};
 const weekDays=d=>{const m=monday(parse(d));return [0,1,2,3,4,5,6].map(i=>ymd(addDays(m,i)))};
 /* dia com avanço: algum registro, ou um bloco feito nas versões antigas do app */
 const avanco=d=>Object.values(S.checkins).some(x=>x.data===d)||Object.values((S.dias[d]&&S.dias[d].blocos)||{}).some(b=>b.estado==='feito');
 function renderHeader(){
   const t=today();
-  $('titulo').textContent=avanco(day)?(day===t?'Dia registrado':'Registrado em '+dm(day)):day===t?'O que andou hoje?':'O que andou em '+dm(day)+'?';
-  $('dots').innerHTML=weekDays(t).map((d,i)=>`<button type="button" data-day="${d}" class="${avanco(d)?'on':''}"${d===day?' aria-current="date"':''}${d>t?' disabled':''} aria-label="${DIAS[(i+1)%7]} ${dm(d)}${avanco(d)?', com avanço':''}">${'STQQSSD'[i]}</button>`).join('');
+  $('titulo').textContent=!avanco(day)&&!util(day)&&day===t?'Fim de semana: descanso':avanco(day)?(day===t?'Dia registrado':'Registrado em '+dm(day)):day===t?'O que andou hoje?':'O que andou em '+dm(day)+'?';
+  $('dots').innerHTML=weekDays(t).map((d,i)=>`<button type="button" data-day="${d}" class="${avanco(d)?'on':''}${util(d)?'':' fds'}"${d===day?' aria-current="date"':''}${d>t?' disabled':''} aria-label="${DIAS[(i+1)%7]} ${dm(d)}${util(d)?'':', fim de semana, não conta'}${avanco(d)?', com avanço':''}">${'STQQSSD'[i]}</button>`).join('');
 }
 
 /* ---------- hoje ---------- */
@@ -368,7 +370,7 @@ function cardHTML(p){
 }
 function renderHoje(){
   const f=focos(),tem=Object.keys(S.projetos).length,outros=abertos().length>f.length,w=parse(day).getDay();
-  $('cards').innerHTML=((w===5||w===6||w===0)&&tem&&!(S.semanas[ymd(monday(parse(day)))]||{}).resp?'<div class="alert"><span>Hora de fechar a semana: 3 perguntas e um backup.</span><div><a class="btn ghost sm lnk" style="display:inline-flex" href="#semana">Fechar a semana</a></div></div>':'')
+  $('cards').innerHTML=(util(day)?'':'<p class="note" style="margin-bottom:12px">Sábado e domingo são descanso: não contam na meta, e registrar é opcional.</p>')+((w===5||w===6||w===0)&&tem&&!(S.semanas[ymd(monday(parse(day)))]||{}).resp?'<div class="alert"><span>Hora de fechar a semana: 3 perguntas e um backup.</span><div><a class="btn ghost sm lnk" style="display:inline-flex" href="#semana">Fechar a semana</a></div></div>':'')
    +(f.length?f.map(cardHTML).join(''):tem?'<p class="note">Todos os passos ativos estão feitos. Escolha o próximo em Projetos.</p>':'')
    +(outros?'<div class="acts"><button class="btn ghost wide" type="button" id="outro">Avancei em outra coisa</button></div>':'');
   const ms=marcas(day);
@@ -496,8 +498,8 @@ function renderOcorr(){
 let wk=monday(new Date()),sx='pessoal';
 function weekChecks(a){const w=S.semanas[a]||{};const c=w.checks;if(Array.isArray(c))return {trabalho:c,pessoal:[]};return c||{}}
 function renderWeek(){
-  {const ds=weekDays(ymd(wk)),n=ds.filter(avanco).length,r=(S.semanas[ymd(wk)]||{}).resp||{};
-   $('sem-dias').textContent=n+(n===1?' dia':' dias');$('sem-txt').textContent=n>=META?'com avanço. Meta da semana batida.':'com avanço. A meta é '+META+'.';
+  {const ds=weekDays(ymd(wk)),n=ds.filter(d=>util(d)&&avanco(d)).length,fds=ds.filter(d=>!util(d)&&avanco(d)).length,r=(S.semanas[ymd(wk)]||{}).resp||{};
+   $('sem-dias').textContent=n+(n===1?' dia útil':' dias úteis');$('sem-txt').textContent=(n>=META?'com avanço. Meta da semana batida.':'com avanço. A meta é '+META+' de segunda a sexta.')+(fds?' Mais '+fds+' no fim de semana, que não conta.':'');
    for(const k of ['fiz','trava','foco']){const i=$('sem-'+k);if(document.activeElement!==i||i.dataset.wk!==ymd(wk))i.value=r[k]||'';i.dataset.wk=ymd(wk)}
    const f=[];projects().forEach(p=>(p.passos||[]).forEach(s=>{if(s.status==='feito'&&ds.includes(s.doneAt))f.push(s.t)}));
    $('sem-done').innerHTML=f.length?`<p class="note"><b>Passos terminados na semana:</b> ${f.map(esc).join('; ')}</p>`:''}
