@@ -49,11 +49,11 @@ Pode importar de novo sem duplicar nada. Faça um backup antes, por garantia.
 - **Hoje** mostra até 3 passos, um por área. Toque em **Avancei** ou **Terminei**: o dia está registrado. A nota é opcional e dá para desfazer.
 - As bolinhas do topo são os dias da semana; toque num dia passado para registrar o que esqueceu.
 - **Perdi tempo no suporte** registra versão errada ou ambiente difícil de reproduzir, só com código anônimo de cliente.
-- **Semana** tem 3 perguntas, o backup e, recolhidos, a revisão completa e o histórico. A meta é avançar em 3 dias.
+- **Semana** tem 3 perguntas, o backup e, recolhidos, a revisão completa e o histórico. A meta é avançar em 3 dias úteis: sábado e domingo são descanso, não contam na meta e registrar neles é opcional.
 
 ## Atualizar o app
 
-Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v6`) e o número em "Versão do app" no `index.html`, e, numa branch, faça commit + push pelo GitHub Desktop; abra o PR e mescle com o CI verde. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Semana → Importar e restaurar → "Versão do app"**.
+Edite os arquivos, aumente `VERSAO` em `sw.js` (ex.: `rotina2027-v7`) e o número em "Versão do app" no `index.html`, e, numa branch, faça commit + push pelo GitHub Desktop; abra o PR e mescle com o CI verde. Espere uns 10 minutos (o Pages guarda os arquivos em cache) e abra o app no iPhone com internet duas vezes: na primeira ele baixa a versão nova, na segunda já abre com ela. Para conferir: **Semana → Importar e restaurar → "Versão do app"**.
 
 ## Verificação automática (CI)
 
