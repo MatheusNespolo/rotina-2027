@@ -1,4 +1,5 @@
 # Dados pessoais: nunca commitar (repositório público)
 seed-pessoal.json
 *-backup-*.json
+*-backup.json
 *.pessoal.json
