@@ -44,6 +44,14 @@ Quando o plano muda (rotina, checklists, projetos novos), o `seed-pessoal.json` 
 
 Pode importar de novo sem duplicar nada. Faça um backup antes, por garantia.
 
+Para saber antes o que a importação vai fazer, compare um backup recente com o plano (nada é alterado):
+
+```
+node .github/sincronia.mjs <backup.json> [seed-pessoal.json]
+```
+
+Ela usa a própria função de importação do `index.html` e mostra os projetos que vão atualizar, os passos novos e os que mudam de texto, e alerta quando o plano mudou sem subir a `rev` ou quando o projeto está arquivado no aparelho (a importação não desarquiva). Um passo tirado do plano continua no aparelho: para aposentá-lo, troque o texto (por exemplo "Superado: …") e marque como feito.
+
 ## Como usar no dia a dia
 
 - **Hoje** mostra até 3 passos, um por área. Toque em **Avancei** ou **Terminei**: o dia está registrado. A nota é opcional e dá para desfazer.
@@ -63,7 +71,8 @@ Cada pull request roda [`ci.yml`](.github/workflows/ci.yml), que executa `node .
 - se o manifest é válido e se os ícones e os arquivos do cache offline existem;
 - se `VERSAO` (em `sw.js`) e "Versão do app" (em `index.html`) têm o mesmo número;
 - se a versão subiu quando o app mudou (senão o iPhone não baixa a atualização);
-- se o `seed-pessoal.json` ficou fora do git.
+- se o `seed-pessoal.json` ficou fora do git;
+- se a importação do plano mantém status e não duplica nada (`node .github/sincronia.mjs --autoteste`, com dados de mentira).
 
 A `main` só recebe mudança por PR com o CI verde, então o push direto pelo GitHub Desktop não funciona: crie uma branch e abra um PR.
 
@@ -75,3 +84,4 @@ A `main` só recebe mudança por PR com o CI verde, então o push direto pelo Gi
 | `manifest.webmanifest`, `icons/` | instalação na Tela de Início |
 | `sw.js` | cache para abrir offline |
 | `seed-pessoal.json` | seus projetos; **fora do git** |
+| `.github/sincronia.mjs` | compara um backup com o plano antes de importar |
